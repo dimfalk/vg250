@@ -15,7 +15,7 @@ is_present(x = NULL, level = "GEM")
 logical.
 }
 \description{
-Check whether given name of the administrative area is present in the dataset at the chosen level
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \examples{
 # municipalities

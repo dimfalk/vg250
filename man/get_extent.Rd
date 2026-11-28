@@ -21,7 +21,7 @@ Without buffering per default.}
 Geometry set of class \code{sfc_POLYGON}.
 }
 \description{
-Get bounding box information of the object queried from the dataset
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \examples{
 get_extent("Aachen")

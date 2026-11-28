@@ -17,7 +17,7 @@ get_centroid(x = NULL, level = "GEM", crs = "epsg:4326")
 Geometry set of class \code{sfc_POINT}.
 }
 \description{
-Get centroid of the object queried from the dataset
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 }
 \examples{
 get_centroid("Aachen")
