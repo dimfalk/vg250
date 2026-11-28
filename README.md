@@ -23,15 +23,15 @@ maintenance.
 You can install the development version of vg250 with:
 
 ``` r
-# install.packages("devtools")
-devtools::install_github("dimfalk/vg250")
+# install.packages("pak")
+pak::pak("dimfalk/vg250")
 ```
 
 and load the package via
 
 ``` r
 library(vg250)
-#> 0.5.19
+#> 0.5.21
 ```
 
 ## Getting started
@@ -76,7 +76,7 @@ calls, etc.
 ``` r
 # convert to SpatExtent object when working with `{terra}`
 terra::vect(ext) |> terra::ext()
-#> SpatExtent : 5.9748614, 6.2169125, 50.6627898, 50.8573535 (xmin, xmax, ymin, ymax)
+#> SpatExtent : 5.9748614000000009, 6.2169124999999994, 50.662789799999999, 50.857353499999995 (xmin, xmax, ymin, ymax)
 
 # select vector features by p
 sf::st_filter(vg250, p)

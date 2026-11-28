@@ -33,8 +33,8 @@ separate package to simplify access and maintenance.
 You can install the development version of vg250 with:
 
 ``` r
-# install.packages("devtools")
-devtools::install_github("dimfalk/vg250")
+# install.packages("pak")
+pak::pak("dimfalk/vg250")
 ```
 
 and load the package via
