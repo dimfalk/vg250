@@ -3,6 +3,3 @@
 
 #' @import sf
 NULL
-
-#' @importFrom lifecycle deprecated
-NULL

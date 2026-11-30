@@ -3,7 +3,7 @@
 \docType{package}
 \name{vg250-package}
 \alias{vg250-package}
-\title{vg250: R Interface for VG250 Dataset Subset}
+\title{vg250: R Interface for VG250 Dataset}
 \description{
 Obtain feature geometries, bounding boxes and centroids of administrative areas of Germany on a municipality, district or state level.
 }

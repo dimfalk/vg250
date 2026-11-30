@@ -1,7 +1,7 @@
 Package: vg250
-Title: R Interface for VG250 Dataset Subset
-Version: 0.5.21
-Date: 2026-11-28
+Title: R Interface for VG250 Dataset
+Version: 0.5.22
+Date: 2026-11-30
 Authors@R: 
     person("Dimitri", "Falk", role = c("aut", "cre"), email = "falk.dimitri@eglv.de")
 Description: Obtain feature geometries, bounding boxes and centroids of 
@@ -13,11 +13,11 @@ Depends: R (>= 4.2.0)
 Imports: 
     checkmate,
     dplyr,
-    lifecycle,
     sf,
     stringr
 Suggests: 
     covr,
+    lifecycle,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.0
