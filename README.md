@@ -30,8 +30,8 @@ pak::pak("dimfalk/vg250")
 and load the package via
 
 ``` r
-library(vg250)
-#> 0.5.21
+library("vg250")
+#> 0.5.24
 ```
 
 ## Getting started
@@ -43,22 +43,44 @@ Just to provide a few quick insights on the use of this package:
 name <- "Aachen"
 
 ext <- get_extent(name)
-buff <- get_extent(name, buffer = 5000)
-geom <- get_geometry(name)
-p <- get_centroid(name)
+ext
+#> Geometry set for 1 feature 
+#> Geometry type: POLYGON
+#> Dimension:     XY
+#> Bounding box:  xmin: 5.974861 ymin: 50.64886 xmax: 6.216912 ymax: 50.85735
+#> Geodetic CRS:  WGS 84
+#> POLYGON ((5.974861 50.64886, 6.216912 50.64886,...
 
-# check classes
-class(ext)
-#> [1] "sfc_POLYGON" "sfc"
-class(buff)
-#> [1] "sfc_POLYGON" "sfc"
-class(geom)
-#> [1] "sfc_POLYGON" "sfc"
-class(p)
-#> [1] "sfc_POINT" "sfc"
+buff <- get_extent(name, buffer = 5000)
+buff
+#> Geometry set for 1 feature 
+#> Geometry type: POLYGON
+#> Dimension:     XY
+#> Bounding box:  xmin: 5.901323 ymin: 50.60232 xmax: 6.29045 ymax: 50.9039
+#> Geodetic CRS:  WGS 84
+#> POLYGON ((5.90165 50.64884, 5.901323 50.85733, ...
+
+geom <- get_geometry(name)
+geom
+#> Geometry set for 1 feature 
+#> Geometry type: MULTIPOLYGON
+#> Dimension:     XY
+#> Bounding box:  xmin: 5.974861 ymin: 50.64886 xmax: 6.216912 ymax: 50.85735
+#> Geodetic CRS:  WGS 84
+#> MULTIPOLYGON (((6.191826 50.66296, 6.191057 50....
+
+p <- get_centroid(name)
+p
+#> Geometry set for 1 feature 
+#> Geometry type: POINT
+#> Dimension:     XY
+#> Bounding box:  xmin: 6.109715 ymin: 50.75954 xmax: 6.109715 ymax: 50.75954
+#> Geodetic CRS:  WGS 84
+#> POINT (6.109715 50.75954)
 
 # inspect visually
-library(ggplot2)
+library("ggplot2")
+#> Warning: Paket 'ggplot2' wurde unter R Version 4.6.2 erstellt
 
 ggplot() + 
   geom_sf(data = buff) + 
@@ -76,58 +98,62 @@ calls, etc.
 ``` r
 # convert to SpatExtent object when working with `{terra}`
 terra::vect(ext) |> terra::ext()
-#> SpatExtent : 5.9748614000000009, 6.2169124999999994, 50.662789799999999, 50.857353499999995 (xmin, xmax, ymin, ymax)
+#> SpatExtent : 5.9748614000000009, 6.2169124999999994, 50.648864699999997, 50.857353499999995 (xmin, xmax, ymin, ymax)
 
 # select vector features by p
 sf::st_filter(vg250, p)
 #> Simple feature collection with 1 feature and 5 fields
 #> Geometry type: MULTIPOLYGON
 #> Dimension:     XY
-#> Bounding box:  xmin: 5.974861 ymin: 50.66279 xmax: 6.216912 ymax: 50.85735
+#> Bounding box:  xmin: 5.974861 ymin: 50.64886 xmax: 6.216912 ymax: 50.85735
 #> Geodetic CRS:  WGS 84
 #> # A tibble: 1 × 6
 #>   GEM    KRS                 LAN             EWZ   KFL                      geom
 #> * <chr>  <chr>               <chr>         <dbl> <dbl>        <MULTIPOLYGON [°]>
-#> 1 Aachen Städteregion Aachen Nordrhein-W… 252769  161. (((6.057066 50.85417, 6.…
+#> 1 Aachen Städteregion Aachen Nordrhein-W… 263703  161. (((6.191826 50.66296, 6.…
 
 # join attributes spatially to p
 sf::st_intersection(vg250, p)
 #> Simple feature collection with 1 feature and 5 fields
 #> Geometry type: POINT
 #> Dimension:     XY
-#> Bounding box:  xmin: 6.109002 ymin: 50.76053 xmax: 6.109002 ymax: 50.76053
+#> Bounding box:  xmin: 6.109715 ymin: 50.75954 xmax: 6.109715 ymax: 50.75954
 #> Geodetic CRS:  WGS 84
 #> # A tibble: 1 × 6
 #>   GEM    KRS                 LAN             EWZ   KFL                geom
 #> * <chr>  <chr>               <chr>         <dbl> <dbl>         <POINT [°]>
-#> 1 Aachen Städteregion Aachen Nordrhein-W… 252769  161. (6.109002 50.76053)
+#> 1 Aachen Städteregion Aachen Nordrhein-W… 263703  161. (6.109715 50.75954)
 
 # construct API queries
 sf::st_bbox(ext) |> as.numeric() |> round(4) |> paste0(collapse = ",") |> paste0("&bbox=", x = _)
-#> [1] "&bbox=5.9749,50.6628,6.2169,50.8574"
+#> [1] "&bbox=5.9749,50.6489,6.2169,50.8574"
 ```
 
 Note: The VG250 dataset itself can be accessed via `vg250`:
 
 ``` r
 vg250
-#> Simple feature collection with 10978 features and 5 fields
+#> Simple feature collection with 10949 features and 5 fields
 #> Geometry type: GEOMETRY
 #> Dimension:     XY
 #> Bounding box:  xmin: 5.86625 ymin: 47.27012 xmax: 15.04182 ymax: 55.05878
 #> Geodetic CRS:  WGS 84
-#> # A tibble: 10,978 × 6
+#> # A tibble: 10,949 × 6
 #>    GEM                 KRS         LAN      EWZ    KFL                      geom
-#>  * <chr>               <chr>       <chr>  <dbl>  <dbl>        <MULTIPOLYGON [°]>
-#>  1 Flensburg           Flensburg   Schl…  92667  56.7  (((9.412137 54.82382, 9.…
-#>  2 Kiel                Kiel        Schl… 248873 119.   (((10.16852 54.43284, 10…
-#>  3 Lübeck              Lübeck      Schl… 219044 214.   (((10.87526 53.98833, 10…
-#>  4 Neumünster          Neumünster  Schl…  80185  71.7  (((9.991971 54.14988, 9.…
-#>  5 Brunsbüttel         Dithmarsch… Schl…  12651  65.2  (((9.166074 53.94532, 9.…
-#>  6 Heide               Dithmarsch… Schl…  22467  32.0  (((9.121658 54.20769, 9.…
-#>  7 Averlak             Dithmarsch… Schl…    587   9.06 (((9.212443 53.95312, 9.…
-#>  8 Brickeln            Dithmarsch… Schl…    191   6.07 (((9.255627 54.02135, 9.…
-#>  9 Buchholz            Dithmarsch… Schl…    995  14.6  (((9.182763 53.99953, 9.…
-#> 10 Burg (Dithmarschen) Dithmarsch… Schl…   4173  11.2  (((9.277097 54.01499, 9.…
-#> # ℹ 10,968 more rows
+#>    <chr>               <chr>       <chr>  <dbl>  <dbl>        <MULTIPOLYGON [°]>
+#>  1 Flensburg           Flensburg   Schl…  95568  56.7  (((9.412137 54.82382, 9.…
+#>  2 Kiel                Kiel        Schl… 251842 119.   (((10.1676 54.43294, 10.…
+#>  3 Lübeck              Lübeck      Schl… 217061 214.   (((10.87526 53.98833, 10…
+#>  4 Neumünster          Neumünster  Schl…  80145  71.7  (((9.991971 54.14988, 9.…
+#>  5 Brunsbüttel         Dithmarsch… Schl…  12640  65.2  (((9.166074 53.94532, 9.…
+#>  6 Heide               Dithmarsch… Schl…  22125  32.0  (((9.121658 54.20769, 9.…
+#>  7 Averlak             Dithmarsch… Schl…    595   9.06 (((9.212443 53.95312, 9.…
+#>  8 Brickeln            Dithmarsch… Schl…    185   6.07 (((9.255627 54.02135, 9.…
+#>  9 Buchholz            Dithmarsch… Schl…    998  14.6  (((9.182763 53.99953, 9.…
+#> 10 Burg (Dithmarschen) Dithmarsch… Schl…   4079  11.2  (((9.277097 54.01499, 9.…
+#> # ℹ 10,939 more rows
+
+# check version attribute
+attr(vg250, "version")
+#> [1] "2025-12-31"
 ```

@@ -40,7 +40,7 @@ pak::pak("dimfalk/vg250")
 and load the package via
 
 ```{r}
-library(vg250)
+library("vg250")
 ```
 
 ## Getting started
@@ -52,18 +52,19 @@ Just to provide a few quick insights on the use of this package:
 name <- "Aachen"
 
 ext <- get_extent(name)
-buff <- get_extent(name, buffer = 5000)
-geom <- get_geometry(name)
-p <- get_centroid(name)
+ext
 
-# check classes
-class(ext)
-class(buff)
-class(geom)
-class(p)
+buff <- get_extent(name, buffer = 5000)
+buff
+
+geom <- get_geometry(name)
+geom
+
+p <- get_centroid(name)
+p
 
 # inspect visually
-library(ggplot2)
+library("ggplot2")
 
 ggplot() + 
   geom_sf(data = buff) + 
@@ -92,4 +93,7 @@ Note: The VG250 dataset itself can be accessed via `vg250`:
 
 ```{r warning = FALSE}
 vg250
+
+# check version attribute
+attr(vg250, "version")
 ```
