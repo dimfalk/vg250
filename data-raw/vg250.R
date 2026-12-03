@@ -17,9 +17,12 @@ unlink(fname)
 
 # read data --------------------------------------------------------------------
 
-# get filenames
+# get version
 fname_akt <- list.files(path = "dokumentation", pattern = "aktualitaet.txt", full.names = TRUE, recursive = TRUE)
 
+version <- readr::read_lines(fname_akt[1], n_max = 1) |> as.Date(format = "%d.%m.%Y")
+
+# get filenames
 fname_gem <- list.files(path = "vg250-ew_ebenen_1231", pattern = "VG250_GEM.shp", full.names = TRUE, recursive = TRUE)
 
 fname_krs <- list.files(path = "vg250-ew_ebenen_1231",pattern = "VG250_KRS.shp", full.names = TRUE, recursive = TRUE)
@@ -54,6 +57,8 @@ vg250 <- sf::st_as_sf(atab, geom) |>
   sf::st_transform("epsg:4326") |>
   sf::st_make_valid()
 
+attr(vg250, "version") <- version
+
 
 
 # post-processing --------------------------------------------------------------
@@ -81,4 +86,6 @@ file.copy(from = fname_akt, to = "data-raw/aktualitaet.txt", overwrite = TRUE)
 
 usethis::use_data(vg250, overwrite = TRUE)
 
-unlink(stringr::str_sub(fname, 1, -5), recursive = TRUE)
+unlink("dokumentation", recursive = TRUE)
+
+unlink("vg250-ew_ebenen_1231", recursive = TRUE)
