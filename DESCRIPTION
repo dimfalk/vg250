@@ -1,6 +1,6 @@
 Package: vg250
 Title: R Interface for VG250 Dataset
-Version: 0.5.25
+Version: 0.5.26
 Date: 2026-12-03
 Authors@R: 
     person("Dimitri", "Falk", role = c("aut", "cre"), email = "falk.dimitri@eglv.de")

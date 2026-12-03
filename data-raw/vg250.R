@@ -40,10 +40,12 @@ vg250_lan <- sf::read_sf(fname_lan) |> dplyr::select("GEN")
 
 # processing -------------------------------------------------------------------
 
-vg250_gemkrs <- sf::st_join(sf::st_centroid(vg250_gem), vg250_krs)
+# join levels
+vg250_gemkrs <- sf::st_join(sf::st_point_on_surface(vg250_gem), vg250_krs)
 
-vg250_gemkrslan <- sf::st_join(sf::st_centroid(vg250_gemkrs), vg250_lan)
+vg250_gemkrslan <- sf::st_join(sf::st_point_on_surface(vg250_gemkrs), vg250_lan)
 
+# rename columns, change order
 geom <- sf::st_geometry(vg250_gem)
 
 atab <- sf::st_drop_geometry(vg250_gemkrslan) |>
@@ -52,6 +54,7 @@ atab <- sf::st_drop_geometry(vg250_gemkrslan) |>
                 "LAN" = "GEN") |>
   dplyr::select("GEM", "KRS", "LAN", "EWZ", "KFL")
 
+# discard "zero area" polygons (= water bodies at coastal areas)
 vg250 <- sf::st_as_sf(atab, geom) |>
   dplyr::filter(KFL > 0) |>
   sf::st_transform("epsg:4326") |>
@@ -64,11 +67,9 @@ attr(vg250, "version") <- version
 # post-processing --------------------------------------------------------------
 
 # strip "Bodensee" from state name
-
 vg250[["LAN"]] <- vg250[["LAN"]] |> stringr::str_remove(pattern = " \\(Bodensee\\)")
 
 # split enclave multipolygon geometry and replace by largest polygon object
-
 obj <- c("Bremen", "Hamburg")
 
 for (i in seq_along(obj)) {

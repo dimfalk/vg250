@@ -31,7 +31,7 @@ and load the package via
 
 ``` r
 library("vg250")
-#> 0.5.25
+#> 0.5.26
 ```
 
 ## Getting started
