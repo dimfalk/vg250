@@ -63,6 +63,10 @@ attr(vg250, "version") <- version
 
 # post-processing --------------------------------------------------------------
 
+# strip "Bodensee" from state name
+
+vg250[["LAN"]] <- vg250[["LAN"]] |> stringr::str_remove(pattern = " \\(Bodensee\\)")
+
 # split enclave multipolygon geometry and replace by largest polygon object
 
 obj <- c("Bremen", "Hamburg")
