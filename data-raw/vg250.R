@@ -70,6 +70,7 @@ attr(vg250, "version") <- version
 vg250[["LAN"]] <- vg250[["LAN"]] |> stringr::str_remove(pattern = " \\(Bodensee\\)")
 
 # split enclave multipolygon geometry and replace by largest polygon object
+# overall, 680 objects on municipality level with true multipolygon geometry are present
 obj <- c("Bremen", "Hamburg")
 
 for (i in seq_along(obj)) {
@@ -78,7 +79,7 @@ for (i in seq_along(obj)) {
 
   area <- sf::st_area(poly)
 
-  idx <- which(area == max(area))
+  idx <- which.max(area)
 
   sf::st_geometry(vg250[vg250[["GEM"]] == obj[i], ]) <- sf::st_geometry(poly[idx, ])
 }
