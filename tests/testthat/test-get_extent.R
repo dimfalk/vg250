@@ -6,7 +6,7 @@ test_that("Output class is as expected.", {
 test_that("Function working as intended.", {
 
   expect_equal(get_extent("Aachen") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
-               c(5.9749, 6.2169, 6.2169, 5.9749, 5.9749, 50.6628, 50.6628, 50.8574, 50.8574, 50.6628))
+               c(5.9749, 6.2169, 6.2169, 5.9749, 5.9749, 50.6489, 50.6489, 50.8574, 50.8574, 50.6489))
 
   expect_equal(get_extent("Bonn") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
                c(7.0235, 7.2107, 7.2107, 7.0235, 7.0235, 50.6319, 50.6319, 50.7744, 50.7744, 50.6319))
@@ -41,7 +41,7 @@ test_that("LEVEL argument working as intended.", {
 test_that("CRS argument working as intended.", {
 
   expect_equal(get_extent("Aachen", crs = "epsg:25832") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(1),
-               c(286211.7, 303314.9, 304129.3, 287097, 286211.7, 5616693.9, 5616022.8, 5637653.1, 5638323.2, 5616693.9))
+               c(286148.5, 303256.7, 304129.3, 287097, 286148.5, 5615145.9, 5614474.8, 5637653.1, 5638323.2, 5615145.9))
 
   expect_equal(get_extent("Bonn", crs = "epsg:25832") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(1),
                c(360219.6, 373460.2, 373843.4, 360643, 360219.6, 5610752.5, 5610416, 5626268, 5626604.1, 5610752.5))
@@ -64,7 +64,7 @@ test_that("BUFFER argument working as intended.", {
 
 
   expect_equal(get_extent("Aachen", crs = "epsg:25832", buffer = 1000) |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(1),
-               c(285176.8, 286062.1, 286065.8, 286072.2, 286081.5, 286093.5, 286108.3, 286125.8, 286145.9, 286168.7))
+               c(285113.6, 286062.1, 286065.8, 286072.2, 286081.5, 286093.5, 286108.3, 286125.8, 286145.9, 286168.7))
 
   expect_equal(get_extent("Bonn", crs = "epsg:25832", buffer = 1000) |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(1),
                c(359184.6, 359607.9, 359610.8, 359616.4, 359624.9, 359636.2, 359650.3, 359667, 359686.4, 359708.5))

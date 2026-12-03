@@ -6,7 +6,7 @@ test_that("Output class is as expected.", {
 test_that("Function working as intended.", {
 
   expect_equal(get_geometry("Aachen") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
-               c(6.0571, 6.057, 6.0572, 6.0569, 6.0564, 6.0548, 6.0536, 6.0526, 6.0521, 6.0517))
+               c(6.1918, 6.1911, 6.1899, 6.1887, 6.1877, 6.1864, 6.1845, 6.1805, 6.1769, 6.175))
 
   expect_equal(get_geometry("Bonn") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
                c(7.1272, 7.1253, 7.1246, 7.1239, 7.123, 7.1223, 7.1212, 7.1202, 7.1189, 7.1177))
@@ -32,7 +32,7 @@ test_that("LEVEL argument working as intended.", {
                c(13.4794, 13.4771, 13.4754, 13.4718, 13.466, 13.4595, 13.4524, 13.4508, 13.4551, 13.4579))
 
   expect_equal(get_geometry("Bremen", level = "LAN") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
-               c(8.497, 8.4921, 8.4915, 8.4898, 8.4897, 8.4853, 8.4817, 8.4826, 8.4844, 8.4868))
+               c(8.497, 8.4921, 8.4915, 8.4898, 8.4897, 8.4885, 8.4853, 8.4817, 8.4826, 8.4844))
 
   expect_equal(get_geometry("Hamburg", level = "LAN") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
                c(10.1852, 10.1798, 10.178, 10.1714, 10.1682, 10.166, 10.1629, 10.1615, 10.1615, 10.1565))
@@ -41,7 +41,7 @@ test_that("LEVEL argument working as intended.", {
 test_that("CRS argument working as intended.", {
 
   expect_equal(get_geometry("Aachen", crs = "epsg:25832") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(1),
-               c(292867.3, 292863.2, 292886.1, 292864.1, 292833.8, 292724.7, 292637.2, 292563.6, 292527.3, 292498.6))
+               c(301543, 301489.4, 301409.2, 301325.6, 301253.7, 301162.9, 301026.9, 300736.4, 300482.7, 300349.8))
 
   expect_equal(get_geometry("Bonn", crs = "epsg:25832") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(1),
                c(367949.1, 367818.5, 367772.5, 367722.3, 367656.2, 367605.9, 367527.6, 367454.9, 367363.3, 367280.2))

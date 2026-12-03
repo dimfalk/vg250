@@ -3,14 +3,14 @@
 \docType{data}
 \name{vg250}
 \alias{vg250}
-\title{Data: Polygon representation of administrative areas in Germany (VG250-EW 31.12.2024)}
+\title{Data: Polygon representation of administrative areas in Germany (VG250-EW 31.12.2025)}
 \format{
-Simple feature collection of type MULTIPOLYGON with 10,978 features and 6 fields:
+Simple feature collection of type MULTIPOLYGON with 10,949 features and 6 fields:
 \describe{
 \item{GEM}{character. Municipality name, 'GEM' level.}
 \item{KRS}{character. District name, 'KRS' level.}
 \item{LAN}{character. State name, 'LAN' level.}
-\item{EWZ}{integer. Number of inhabitants according to census bureau \code{[-]}.}
+\item{EWZ}{numeric. Number of inhabitants according to census bureau \code{[-]}.}
 \item{KFL}{numeric. Area according to real estate cadastre \code{[km2]}.}
 
 \item{geom}{sfc_GEOMETRY. Coordinates.}
@@ -27,11 +27,11 @@ vg250
 VG250 product provided by the Federal Agency for Cartography and Geodesy, Germany
 }
 \note{
-Last access: 2025-12-20
+Last access: 2026-12-03
 
 License: Data licence Germany – attribution – version 2.0
 
-Copyright: GeoBasis-DE / BKG 2025 (modified)
+Copyright: GeoBasis-DE / BKG 2026 (modified)
 }
 \references{
 Product page: \url{https://gdz.bkg.bund.de/index.php/default/verwaltungsgebiete-1-250-000-mit-einwohnerzahlen-stand-31-12-vg250-ew-31-12.html}
