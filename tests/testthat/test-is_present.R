@@ -1,28 +1,42 @@
 test_that("Output type is as expected.", {
 
   expect_type(is_present("Aachen"), "logical")
+
+  expect_type(is_present("Atlantis"), "logical")
 })
 
 test_that("Function working as intended.", {
 
-  expect_equal(is_present("Aachen"), TRUE)
+  expect_true(is_present("Aachen"))
 
-  expect_equal(is_present("Bonn"), TRUE)
+  expect_false(is_present("Atlantis"))
+})
 
-  expect_equal(is_present("Freiburg im Breisgau"), TRUE)
+test_that("Borderline cases are treated as expected.", {
 
-  expect_equal(is_present("Aix La Chapelle"), FALSE)
+  # names are case-sensitive
+  expect_false(is_present("aachen"))
+
+  # padding is not trimmed
+  expect_false(is_present(" Aachen"))
+
+  expect_false(is_present("Aachen "))
+
+  # regex characters are treated literally
+  expect_false(is_present(".") |> suppressWarnings())
+
+  expect_false(is_present("(") |> suppressWarnings())
 })
 
 test_that("Fallbacks working as intended.", {
 
-  expect_equal(is_present("Roth") |> suppressWarnings(), TRUE)
+  expect_true(is_present("Roth") |> suppressWarnings())
 
-  expect_equal(is_present("Freiburg") |> suppressWarnings(), FALSE)
+  expect_warning(is_present("Roth"), "Your input returned multiple objects.")
 
-  expect_warning(is_present("Roth"))
+  expect_false(is_present("Freiburg") |> suppressWarnings())
 
-  expect_warning(is_present("Freiburg"))
+  expect_warning(is_present("Freiburg"), "Your input did not return any objects.")
 })
 
 test_that("Invalid input for argument 'x' is rejected.", {
