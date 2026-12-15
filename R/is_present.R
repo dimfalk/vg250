@@ -28,7 +28,10 @@ is_present <- function(x = NULL,
 
   # check arguments ------------------------------------------------------------
 
-  checkmate::assert_character(x, len = 1)
+  checkmate::assert_character(x,
+                              len = 1,
+                              min.chars = 1,
+                              any.missing = FALSE)
 
   allowed_level <- c("GEM", "KRS", "LAN")
 
@@ -57,7 +60,7 @@ is_present <- function(x = NULL,
   if (n == 0) {
 
     # partial matching successful?
-    partial <- vg250[[level]][grep(x, vg250[[level]])] |> unique()
+    partial <- vg250[[level]] |> stringr::str_subset(stringr::fixed(x)) |> unique()
 
     if (length(partial) > 0) {
 
