@@ -62,11 +62,109 @@ test_that("In case of non-unique GEM names, geometry with largest number of inha
                c(11.4097, 11.4098, 11.4054, 11.4026, 11.4005, 11.399, 11.3989, 11.3994, 11.3989, 11.3993))
 })
 
-test_that("Fallbacks working as intended.", {
+test_that("Invalid input for argument 'x' is rejected.", {
 
-  expect_error(get_geometry("Aix La Chapelle"))
+  # NULL, NA, length zero
+  expect_error(get_geometry(NULL),
+               "Assertion on 'x' failed: Must be of type 'character', not 'NULL'.")
 
-  expect_error(get_geometry("Freiburg") |> suppressWarnings())
+  expect_error(get_geometry(NA_character_),
+               "Assertion on 'x' failed: Contains missing values.")
 
-  expect_warning(get_geometry("Roth"))
+  expect_error(get_geometry(character(0)),
+               "Assertion on 'x' failed: Must have length 1, but has length 0.")
+
+  expect_error(get_geometry(""),
+               "Assertion on 'x' failed: All elements must have at least 1 characters.")
+
+  # wrong type
+  expect_error(get_geometry(1),
+               "Assertion on 'x' failed: Must be of type 'character', not 'double'.")
+
+  expect_error(get_geometry(TRUE),
+               "Assertion on 'x' failed: Must be of type 'character', not 'logical'")
+
+  # wrong length
+  expect_error(get_geometry(c("Aachen", "Bonn")),
+               "Assertion on 'x' failed: Must have length 1, but has length 2.")
+
+  # malformed values
+  expect_error(get_geometry("aachen"),
+               "Name specified does not exist.")
+})
+
+test_that("Invalid input for argument 'level' is rejected.", {
+
+  # NULL, NA, length zero
+  expect_error(get_geometry("Aachen", level = NULL),
+               "Assertion on 'level' failed: Must be a subset of {'GEM','KRS','LAN'}, not 'NULL'.",
+               fixed = TRUE)
+
+  expect_error(get_geometry("Aachen", level = NA_character_),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but is 'NA'.",
+               fixed = TRUE)
+
+  expect_error(get_geometry("Aachen", level = character(0)),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but is not atomic scalar.",
+               fixed = TRUE)
+
+  expect_error(get_geometry("Aachen", level = ""),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but is ''.",
+               fixed = TRUE)
+
+  # wrong type
+  expect_error(get_geometry("Aachen", level = 1),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but types do not match (numeric != character).",
+               fixed = TRUE)
+
+  expect_error(get_geometry("Aachen", level = TRUE),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but types do not match (logical != character).",
+               fixed = TRUE)
+
+  # wrong length
+  expect_error(get_geometry("Aachen", level = c("GEM", "KRS")),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but is not atomic scalar.",
+               fixed = TRUE)
+
+  # malformed values
+  expect_error(get_geometry("Aachen", level = "XYZ"),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}",
+               fixed = TRUE)
+})
+
+test_that("Invalid input for argument 'crs' is rejected.", {
+
+  # NULL, NA, length zero
+  expect_error(get_geometry("Aachen", crs = NULL),
+               "Assertion on 'crs' failed: Must be of type 'character', not 'NULL'.")
+
+  expect_error(get_geometry("Aachen", crs = NA_character_),
+               "Assertion on 'crs' failed: Contains missing values.")
+
+  expect_error(get_geometry("Aachen", crs = character(0)),
+               "Assertion on 'crs' failed: Must have length 1, but has length 0.")
+
+  expect_error(get_geometry("Aachen", crs = ""),
+               "Assertion on 'crs' failed: Must comply to pattern.")
+
+  # wrong type
+  expect_error(get_geometry("Aachen", crs = 4326),
+               "Assertion on 'crs' failed: Must be of type 'character', not 'double'.")
+
+  expect_error(get_geometry("Aachen", crs = TRUE),
+               "Assertion on 'crs' failed: Must be of type 'character', not 'logical'.")
+
+  # wrong length
+  expect_error(get_geometry("Aachen", crs = c("epsg:4326", "epsg:25832")),
+               "Assertion on 'crs' failed: Must have length 1, but has length 2.")
+
+  # malformed values
+  expect_error(get_geometry("Aachen", crs = "4326"),
+               "Assertion on 'crs' failed: Must comply to pattern.")
+
+  expect_error(get_geometry("Aachen", crs = "epsg:123"),
+               "Assertion on 'crs' failed: Must comply to pattern.")
+
+  expect_error(get_geometry("Aachen", crs = "epsg:1234567"),
+               "Assertion on 'crs' failed: Must comply to pattern.")
 })

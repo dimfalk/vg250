@@ -26,7 +26,10 @@ get_extent <- function(x = NULL,
 
   # check arguments ------------------------------------------------------------
 
-  checkmate::assert_character(x, len = 1)
+  checkmate::assert_character(x,
+                              len = 1,
+                              min.chars = 1,
+                              any.missing = FALSE)
 
   allowed_level <- c("GEM", "KRS", "LAN")
 
@@ -34,7 +37,11 @@ get_extent <- function(x = NULL,
 
   stopifnot("Name specified does not exist." = is_present(x, level))
 
-  checkmate::assert_character(crs, len = 1, pattern = "^epsg:[0-9]{4,6}$", ignore.case = TRUE)
+  checkmate::assert_character(crs,
+                              len = 1,
+                              pattern = "^epsg:[0-9]{4,6}$",
+                              ignore.case = TRUE,
+                              any.missing = FALSE)
 
   checkmate::assert_numeric(buffer, len = 1, lower = 0, upper = 50000)
 

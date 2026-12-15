@@ -62,11 +62,109 @@ test_that("In case of non-unique GEM names, geometry with largest number of inha
                c(11.3798, 47.9592))
 })
 
-test_that("Fallbacks working as intended.", {
+test_that("Invalid input for argument 'x' is rejected.", {
 
-  expect_error(get_centroid("Aix La Chapelle"))
+  # NULL, NA, length zero
+  expect_error(get_centroid(NULL),
+               "Assertion on 'x' failed: Must be of type 'character', not 'NULL'.")
 
-  expect_error(get_centroid("Freiburg") |> suppressWarnings())
+  expect_error(get_centroid(NA_character_),
+               "Assertion on 'x' failed: Contains missing values.")
 
-  expect_warning(get_centroid("Roth"))
+  expect_error(get_centroid(character(0)),
+               "Assertion on 'x' failed: Must have length 1, but has length 0.")
+
+  expect_error(get_centroid(""),
+               "Assertion on 'x' failed: All elements must have at least 1 characters.")
+
+  # wrong type
+  expect_error(get_centroid(1),
+               "Assertion on 'x' failed: Must be of type 'character', not 'double'.")
+
+  expect_error(get_centroid(TRUE),
+               "Assertion on 'x' failed: Must be of type 'character', not 'logical'")
+
+  # wrong length
+  expect_error(get_centroid(c("Aachen", "Bonn")),
+               "Assertion on 'x' failed: Must have length 1, but has length 2.")
+
+  # malformed values
+  expect_error(get_centroid("aachen"),
+               "Name specified does not exist.")
+})
+
+test_that("Invalid input for argument 'level' is rejected.", {
+
+  # NULL, NA, length zero
+  expect_error(get_centroid("Aachen", level = NULL),
+               "Assertion on 'level' failed: Must be a subset of {'GEM','KRS','LAN'}, not 'NULL'.",
+               fixed = TRUE)
+
+  expect_error(get_centroid("Aachen", level = NA_character_),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but is 'NA'.",
+               fixed = TRUE)
+
+  expect_error(get_centroid("Aachen", level = character(0)),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but is not atomic scalar.",
+               fixed = TRUE)
+
+  expect_error(get_centroid("Aachen", level = ""),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but is ''.",
+               fixed = TRUE)
+
+  # wrong type
+  expect_error(get_centroid("Aachen", level = 1),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but types do not match (numeric != character).",
+               fixed = TRUE)
+
+  expect_error(get_centroid("Aachen", level = TRUE),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but types do not match (logical != character).",
+               fixed = TRUE)
+
+  # wrong length
+  expect_error(get_centroid("Aachen", level = c("GEM", "KRS")),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but is not atomic scalar.",
+               fixed = TRUE)
+
+  # malformed values
+  expect_error(get_centroid("Aachen", level = "XYZ"),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}",
+               fixed = TRUE)
+})
+
+test_that("Invalid input for argument 'crs' is rejected.", {
+
+  # NULL, NA, length zero
+  expect_error(get_centroid("Aachen", crs = NULL),
+               "Assertion on 'crs' failed: Must be of type 'character', not 'NULL'.")
+
+  expect_error(get_centroid("Aachen", crs = NA_character_),
+               "Assertion on 'crs' failed: Contains missing values.")
+
+  expect_error(get_centroid("Aachen", crs = character(0)),
+               "Assertion on 'crs' failed: Must have length 1, but has length 0.")
+
+  expect_error(get_centroid("Aachen", crs = ""),
+               "Assertion on 'crs' failed: Must comply to pattern.")
+
+  # wrong type
+  expect_error(get_centroid("Aachen", crs = 4326),
+               "Assertion on 'crs' failed: Must be of type 'character', not 'double'.")
+
+  expect_error(get_centroid("Aachen", crs = TRUE),
+               "Assertion on 'crs' failed: Must be of type 'character', not 'logical'.")
+
+  # wrong length
+  expect_error(get_centroid("Aachen", crs = c("epsg:4326", "epsg:25832")),
+               "Assertion on 'crs' failed: Must have length 1, but has length 2.")
+
+  # malformed values
+  expect_error(get_centroid("Aachen", crs = "4326"),
+               "Assertion on 'crs' failed: Must comply to pattern.")
+
+  expect_error(get_centroid("Aachen", crs = "epsg:123"),
+               "Assertion on 'crs' failed: Must comply to pattern.")
+
+  expect_error(get_centroid("Aachen", crs = "epsg:1234567"),
+               "Assertion on 'crs' failed: Must comply to pattern.")
 })

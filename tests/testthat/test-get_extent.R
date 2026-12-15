@@ -85,11 +85,109 @@ test_that("In case of non-unique GEM names, geometry with largest number of inha
                c(11.334, 11.4289, 11.4289, 11.334, 11.334, 47.9196, 47.9196, 48, 48, 47.9196))
 })
 
-test_that("Fallbacks working as intended.", {
+test_that("Invalid input for argument 'x' is rejected.", {
 
-  expect_error(get_extent("Aix La Chapelle"))
+  # NULL, NA, length zero
+  expect_error(get_extent(NULL),
+               "Assertion on 'x' failed: Must be of type 'character', not 'NULL'.")
 
-  expect_error(get_extent("Freiburg") |> suppressWarnings())
+  expect_error(get_extent(NA_character_),
+               "Assertion on 'x' failed: Contains missing values.")
 
-  expect_warning(get_extent("Roth"))
+  expect_error(get_extent(character(0)),
+               "Assertion on 'x' failed: Must have length 1, but has length 0.")
+
+  expect_error(get_extent(""),
+               "Assertion on 'x' failed: All elements must have at least 1 characters.")
+
+  # wrong type
+  expect_error(get_extent(1),
+               "Assertion on 'x' failed: Must be of type 'character', not 'double'.")
+
+  expect_error(get_extent(TRUE),
+               "Assertion on 'x' failed: Must be of type 'character', not 'logical'")
+
+  # wrong length
+  expect_error(get_extent(c("Aachen", "Bonn")),
+               "Assertion on 'x' failed: Must have length 1, but has length 2.")
+
+  # malformed values
+  expect_error(get_extent("aachen"),
+               "Name specified does not exist.")
+})
+
+test_that("Invalid input for argument 'level' is rejected.", {
+
+  # NULL, NA, length zero
+  expect_error(get_extent("Aachen", level = NULL),
+               "Assertion on 'level' failed: Must be a subset of {'GEM','KRS','LAN'}, not 'NULL'.",
+               fixed = TRUE)
+
+  expect_error(get_extent("Aachen", level = NA_character_),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but is 'NA'.",
+               fixed = TRUE)
+
+  expect_error(get_extent("Aachen", level = character(0)),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but is not atomic scalar.",
+               fixed = TRUE)
+
+  expect_error(get_extent("Aachen", level = ""),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but is ''.",
+               fixed = TRUE)
+
+  # wrong type
+  expect_error(get_extent("Aachen", level = 1),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but types do not match (numeric != character).",
+               fixed = TRUE)
+
+  expect_error(get_extent("Aachen", level = TRUE),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but types do not match (logical != character).",
+               fixed = TRUE)
+
+  # wrong length
+  expect_error(get_extent("Aachen", level = c("GEM", "KRS")),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}, but is not atomic scalar.",
+               fixed = TRUE)
+
+  # malformed values
+  expect_error(get_extent("Aachen", level = "XYZ"),
+               "Assertion on 'level' failed: Must be element of set {'GEM','KRS','LAN'}",
+               fixed = TRUE)
+})
+
+test_that("Invalid input for argument 'crs' is rejected.", {
+
+  # NULL, NA, length zero
+  expect_error(get_extent("Aachen", crs = NULL),
+               "Assertion on 'crs' failed: Must be of type 'character', not 'NULL'.")
+
+  expect_error(get_extent("Aachen", crs = NA_character_),
+               "Assertion on 'crs' failed: Contains missing values.")
+
+  expect_error(get_extent("Aachen", crs = character(0)),
+               "Assertion on 'crs' failed: Must have length 1, but has length 0.")
+
+  expect_error(get_extent("Aachen", crs = ""),
+               "Assertion on 'crs' failed: Must comply to pattern.")
+
+  # wrong type
+  expect_error(get_extent("Aachen", crs = 4326),
+               "Assertion on 'crs' failed: Must be of type 'character', not 'double'.")
+
+  expect_error(get_extent("Aachen", crs = TRUE),
+               "Assertion on 'crs' failed: Must be of type 'character', not 'logical'.")
+
+  # wrong length
+  expect_error(get_extent("Aachen", crs = c("epsg:4326", "epsg:25832")),
+               "Assertion on 'crs' failed: Must have length 1, but has length 2.")
+
+  # malformed values
+  expect_error(get_extent("Aachen", crs = "4326"),
+               "Assertion on 'crs' failed: Must comply to pattern.")
+
+  expect_error(get_extent("Aachen", crs = "epsg:123"),
+               "Assertion on 'crs' failed: Must comply to pattern.")
+
+  expect_error(get_extent("Aachen", crs = "epsg:1234567"),
+               "Assertion on 'crs' failed: Must comply to pattern.")
 })
