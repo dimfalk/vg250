@@ -5,6 +5,7 @@
 #' @param x character. Name of administrative area.
 #' @param level character. Relevant administrative level.
 #' @param crs character. Spatial Reference System Identifier.
+#' @param buffer numeric. Margin extension in meters. Without buffering per default.
 #'
 #' @return Geometry set of class `sfc_POLYGON` or `sfc_MULTIPOLYGON`.
 #' @export
@@ -14,11 +15,13 @@
 #' @examples
 #' get_geometry("Aachen")
 #' get_geometry("Aachen", crs = "epsg:25832")
+#' get_geometry("Aachen", crs = "epsg:25832", buffer = 5000)
 #'
 #' get_geometry("Städteregion Aachen", level = "KRS")
 get_geometry <- function(x = NULL,
                          level = "GEM",
-                         crs = "epsg:4326") {
+                         crs = "epsg:4326",
+                         buffer = 0) {
 
   # check arguments ------------------------------------------------------------
 
@@ -39,6 +42,8 @@ get_geometry <- function(x = NULL,
                               ignore.case = TRUE,
                               any.missing = FALSE)
 
+  checkmate::assert_numeric(buffer, len = 1, lower = 0, upper = 50000)
+
   # ----------------------------------------------------------------------------
 
   feat <- dplyr::filter(vg250, get(level) == x)
@@ -51,6 +56,15 @@ get_geometry <- function(x = NULL,
 
   geom <- sf::st_union(feat) |>
     sf::st_transform(crs)
+
+  # eventually extend margins according to specification
+  if (buffer > 0) {
+
+    # NOTE: temporarily fixes an s2 related issue in dimfalk/vg250#14, see also r-spatial/sf#1692
+    geom <- sf::st_transform(geom, "epsg:3034") |>
+      sf::st_buffer(dist = buffer) |>
+      sf::st_transform(crs)
+  }
 
   geom
 }

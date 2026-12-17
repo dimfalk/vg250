@@ -5,9 +5,7 @@
 #' @param x character. Name of administrative area.
 #' @param level character. Relevant administrative level.
 #' @param crs character. Spatial Reference System Identifier.
-#' @param buffer numeric. Margin extension in meters.
-#'     The buffer is applied to the bounding box, not the original geometry.
-#'     Without buffering per default.
+#' @param buffer numeric. Margin extension in meters. Without buffering per default.
 #'
 #' @return Geometry set of class `sfc_POLYGON`.
 #' @export
@@ -17,6 +15,7 @@
 #' @examples
 #' get_extent("Aachen")
 #' get_extent("Aachen", crs = "epsg:25832")
+#' get_extent("Aachen", crs = "epsg:25832", buffer = 5000)
 #'
 #' get_extent("Städteregion Aachen", level = "KRS")
 get_extent <- function(x = NULL,

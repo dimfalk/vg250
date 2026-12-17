@@ -13,9 +13,7 @@ get_extent(x = NULL, level = "GEM", crs = "epsg:4326", buffer = 0)
 
 \item{crs}{character. Spatial Reference System Identifier.}
 
-\item{buffer}{numeric. Margin extension in meters.
-The buffer is applied to the bounding box, not the original geometry.
-Without buffering per default.}
+\item{buffer}{numeric. Margin extension in meters. Without buffering per default.}
 }
 \value{
 Geometry set of class \code{sfc_POLYGON}.
@@ -26,6 +24,7 @@ Geometry set of class \code{sfc_POLYGON}.
 \examples{
 get_extent("Aachen")
 get_extent("Aachen", crs = "epsg:25832")
+get_extent("Aachen", crs = "epsg:25832", buffer = 5000)
 
 get_extent("Städteregion Aachen", level = "KRS")
 }
