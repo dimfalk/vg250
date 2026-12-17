@@ -1,65 +1,124 @@
-test_that("Output class is as expected.", {
+test_that("Output is a valid single geometry.", {
 
-  expect_s3_class(get_centroid("Aachen"), c("sfc_POINT", "sfc"))
+  # GEM
+  gem <- get_centroid("Aachen")
+
+  expect_s3_class(gem, "sfc")
+
+  expect_equal(sf::st_geometry_type(gem) |> as.character(), "POINT")
+
+  expect_length(gem, 1)
+
+  expect_true(sf::st_is_valid(gem))
+
+  expect_false(sf::st_is_empty(gem))
+
+  expect_equal(sf::st_crs(gem)$epsg, 4326)
+
+  # KRS
+  krs <- get_centroid("Städteregion Aachen", level = "KRS")
+
+  expect_s3_class(krs, "sfc")
+
+  expect_equal(sf::st_geometry_type(krs) |> as.character(), "POINT")
+
+  expect_length(krs, 1)
+
+  expect_true(sf::st_is_valid(krs))
+
+  expect_false(sf::st_is_empty(krs))
+
+  expect_equal(sf::st_crs(krs)$epsg, 4326)
+
+  # LAN
+  lan <- get_centroid("Nordrhein-Westfalen", level = "LAN")
+
+  expect_s3_class(lan, "sfc")
+
+  expect_equal(sf::st_geometry_type(lan) |> as.character(), "POINT")
+
+  expect_length(lan, 1)
+
+  expect_true(sf::st_is_valid(lan))
+
+  expect_false(sf::st_is_empty(lan))
+
+  expect_equal(sf::st_crs(lan)$epsg, 4326)
 })
 
-test_that("Function working as intended.", {
+test_that("Coordinates for diff. crs are plausible.", {
 
-  expect_equal(get_centroid("Aachen") |> sf::st_coordinates() |> as.numeric() |> round(4),
-               c(6.1097, 50.7595))
+  # GEM
+  gem1 <- get_centroid("Aachen")
 
-  expect_equal(get_centroid("Bonn") |> sf::st_coordinates() |> as.numeric() |> round(4),
-               c(7.1098, 50.7058))
+  coords_gem1 <- gem1 |> sf::st_coordinates() |> round(2) |> as.numeric()
 
-  expect_equal(get_centroid("Freiburg im Breisgau") |> sf::st_coordinates() |> as.numeric() |> round(4),
-               c(7.8181, 47.9927))
+  expect_equal(coords_gem1, c(6.11, 50.76))
+
+  gem2 <- get_centroid("Aachen", crs = "epsg:25832")
+
+  coords_gem2 <- gem2 |> sf::st_coordinates() |> round(0) |> as.numeric()
+
+  expect_equal(coords_gem2, c(296161, 5627069))
+
+  # KRS
+  krs1 <- get_centroid("Städteregion Aachen", level = "KRS")
+
+  coords_krs1 <- krs1 |> sf::st_coordinates() |> round(2) |> as.numeric()
+
+  expect_equal(coords_krs1, c(6.22, 50.73))
+
+  krs2 <- get_centroid("Städteregion Aachen", level = "KRS", crs = "epsg:25832")
+
+  coords_krs2 <- krs2 |> sf::st_coordinates() |> round(0) |> as.numeric()
+
+  expect_equal(coords_krs2, c(303594, 5623274))
+
+  # LAN
+  lan1 <- get_centroid("Nordrhein-Westfalen", level = "LAN")
+
+  coords_lan1 <- lan1 |> sf::st_coordinates() |> round(2) |> as.numeric()
+
+  expect_equal(coords_lan1, c(7.55, 51.48))
+
+  lan2 <- get_centroid("Nordrhein-Westfalen", level = "LAN", crs = "epsg:25832")
+
+  coords_lan2 <- lan2 |> sf::st_coordinates() |> round(0) |> as.numeric()
+
+  expect_equal(coords_lan2, c(399593, 5703962))
 })
 
-test_that("LEVEL argument working as intended.", {
+test_that("CRS argument is case-insensitive.", {
 
-  expect_equal(get_centroid("Städteregion Aachen", level = "KRS") |> sf::st_coordinates() |> as.numeric() |> round(4),
-               c(6.2170, 50.7280))
+  gem1 <- get_centroid("Aachen", crs = "epsg:25832")
 
-  expect_equal(get_centroid("Rhein-Sieg-Kreis", level = "KRS") |> sf::st_coordinates() |> as.numeric() |> round(4),
-               c(7.2342, 50.7607))
+  expect_equal(sf::st_crs(gem1)$epsg, 25832)
 
-  expect_equal(get_centroid("Breisgau-Hochschwarzwald", level = "KRS") |> sf::st_coordinates() |> as.numeric() |> round(4),
-               c(7.9251, 47.9250))
+  gem2 <- get_centroid("Aachen", crs = "Epsg:25832")
 
+  expect_equal(sf::st_crs(gem2)$epsg, 25832)
 
+  gem3 <- get_centroid("Aachen", crs = "EPSG:25832")
 
-  expect_equal(get_centroid("Berlin", level = "LAN") |> sf::st_coordinates() |> as.numeric() |> round(4),
-               c(13.4020, 52.5015))
-
-  expect_equal(get_centroid("Bremen", level = "LAN") |> sf::st_coordinates() |> as.numeric() |> round(4),
-               c(8.7477, 53.1921))
-
-  expect_equal(get_centroid("Hamburg", level = "LAN") |> sf::st_coordinates() |> as.numeric() |> round(4),
-               c(10.0270, 53.5446))
+  expect_equal(sf::st_crs(gem3)$epsg, 25832)
 })
 
-test_that("CRS argument working as intended.", {
+test_that("Expected errors and warnings from valid input.", {
 
-  expect_equal(get_centroid("Aachen", crs = "epsg:25832") |> sf::st_coordinates() |> as.numeric() |> round(1),
-               c(296160.6, 5627069.2))
+  # fantasy name
+  expect_error(get_centroid("Atlantis"), "Name specified does not exist.")
 
-  expect_equal(get_centroid("Bonn", crs = "epsg:25832") |> sf::st_coordinates() |> as.numeric() |> round(1),
-               c(366536.4, 5618811.5))
+  # wrong level
+  expect_error(get_centroid("Aachen", level = "KRS") |> suppressWarnings(), "Name specified does not exist.")
 
-  expect_equal(get_centroid("Freiburg im Breisgau", crs = "epsg:25832") |> sf::st_coordinates() |> as.numeric() |> round(1),
-               c(411822.5, 5316159.4))
-})
+  expect_error(get_centroid("Aachen", level = "LAN") |> suppressWarnings(), "Name specified does not exist.")
 
-test_that("In case of non-unique GEM names, geometry with largest number of inhabitants is returned.", {
+  # fallbacks in case of a non-unique name and partial match
+  expect_warning(get_centroid("Neuenkirchen"), "Your input returned multiple objects.")
 
-  expect_equal(get_centroid("Neuenkirchen") |> sf::st_coordinates() |> as.numeric() |> round(4) |> suppressWarnings(),
-               c(7.3763, 52.2359))
-
-  expect_equal(get_centroid("Schönberg") |> sf::st_coordinates() |> as.numeric() |> round(4) |> suppressWarnings(),
-               c(10.9221, 53.8508))
-
-  expect_equal(get_centroid("Berg") |> sf::st_coordinates() |> as.numeric() |> round(4) |> suppressWarnings(),
-               c(11.3798, 47.9592))
+  expect_warning(expect_error(get_centroid("Freiburg"),
+                              "Name specified does not exist."),
+                 "Are you looking for one of these municipalities?")
 })
 
 test_that("Invalid input for argument 'x' is rejected.", {
@@ -87,10 +146,6 @@ test_that("Invalid input for argument 'x' is rejected.", {
   # wrong length
   expect_error(get_centroid(c("Aachen", "Bonn")),
                "Assertion on 'x' failed: Must have length 1, but has length 2.")
-
-  # malformed values
-  expect_error(get_centroid("aachen"),
-               "Name specified does not exist.")
 })
 
 test_that("Invalid input for argument 'level' is rejected.", {

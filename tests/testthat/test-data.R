@@ -33,13 +33,6 @@ test_that("vg250 has the expected structure.", {
   expect_s3_class(attr(vg250, "version"), "Date")
 })
 
-test_that("vg250 geometries are valid and non-empty.", {
-
-  expect_true(all(sf::st_is_valid(vg250)))
-
-  expect_false(any(sf::st_is_empty(vg250)))
-})
-
 test_that("vg250 attributes are complete.", {
 
   expect_false(anyNA(vg250[c("GEM", "KRS", "LAN", "EWZ", "KFL")] |> sf::st_drop_geometry()))
@@ -58,4 +51,11 @@ test_that("vg250 EWZ & KFL values are plausible.", {
   expect_equal(sum(vg250$EWZ), 83467117)
 
   expect_equal(sum(vg250$KFL), 357675.5)
+})
+
+test_that("vg250 geometries are valid and non-empty.", {
+
+  expect_true(all(sf::st_is_valid(vg250)))
+
+  expect_false(any(sf::st_is_empty(vg250)))
 })

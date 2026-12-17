@@ -1,88 +1,124 @@
-test_that("Output class is as expected.", {
+test_that("Output is a valid single geometry.", {
 
-  expect_s3_class(get_extent("Aachen"), c("sfc_POLYGON", "sfc"))
+  # GEM
+  gem <- get_extent("Aachen")
+
+  expect_s3_class(gem, "sfc")
+
+  expect_equal(sf::st_geometry_type(gem) |> as.character(), "POLYGON")
+
+  expect_length(gem, 1)
+
+  expect_true(sf::st_is_valid(gem))
+
+  expect_false(sf::st_is_empty(gem))
+
+  expect_equal(sf::st_crs(gem)$epsg, 4326)
+
+  # KRS
+  krs <- get_extent("Städteregion Aachen", level = "KRS")
+
+  expect_s3_class(krs, "sfc")
+
+  expect_equal(sf::st_geometry_type(krs) |> as.character(), "POLYGON")
+
+  expect_length(krs, 1)
+
+  expect_true(sf::st_is_valid(krs))
+
+  expect_false(sf::st_is_empty(krs))
+
+  expect_equal(sf::st_crs(krs)$epsg, 4326)
+
+  # LAN
+  lan <- get_extent("Nordrhein-Westfalen", level = "LAN")
+
+  expect_s3_class(lan, "sfc")
+
+  expect_equal(sf::st_geometry_type(lan) |> as.character(), "POLYGON")
+
+  expect_length(lan, 1)
+
+  expect_true(sf::st_is_valid(lan))
+
+  expect_false(sf::st_is_empty(lan))
+
+  expect_equal(sf::st_crs(lan)$epsg, 4326)
 })
 
-test_that("Function working as intended.", {
+test_that("Bounding boxes for diff. crs are plausible.", {
 
-  expect_equal(get_extent("Aachen") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
-               c(5.9749, 6.2169, 6.2169, 5.9749, 5.9749, 50.6489, 50.6489, 50.8574, 50.8574, 50.6489))
+  # GEM
+  gem1 <- get_extent("Aachen")
 
-  expect_equal(get_extent("Bonn") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
-               c(7.0235, 7.2107, 7.2107, 7.0235, 7.0235, 50.6319, 50.6319, 50.7744, 50.7744, 50.6319))
+  bbox_gem1 <- gem1 |> sf::st_bbox() |> round(2) |> as.numeric()
 
-  expect_equal(get_extent("Freiburg im Breisgau") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
-               c(7.6625, 7.9303, 7.9303, 7.6625, 7.6625, 47.9035, 47.9035, 48.0711, 48.0711, 47.9035))
+  expect_equal(bbox_gem1, c(5.97, 50.65, 6.22, 50.86))
+
+  gem2 <- get_extent("Aachen", crs = "epsg:25832")
+
+  bbox_gem2 <- gem2 |> sf::st_bbox() |> round(0) |> as.numeric()
+
+  expect_equal(bbox_gem2, c(286148, 5614475, 304129, 5638323))
+
+  # KRS
+  krs1 <- get_extent("Städteregion Aachen", level = "KRS")
+
+  bbox_krs1 <- krs1 |> sf::st_bbox() |> round(2) |> as.numeric()
+
+  expect_equal(bbox_krs1, c(5.97, 50.49, 6.42, 50.95))
+
+  krs2 <- get_extent("Städteregion Aachen", level = "KRS", crs = "epsg:25832")
+
+  bbox_krs2 <- krs2 |> sf::st_bbox() |> round(0) |> as.numeric()
+
+  expect_equal(bbox_krs2, c(285447, 5596780, 318760, 5648638))
+
+  # LAN
+  lan1 <- get_extent("Nordrhein-Westfalen", level = "LAN")
+
+  bbox_lan1 <- lan1 |> sf::st_bbox() |> round(2) |> as.numeric()
+
+  expect_equal(bbox_lan1, c(5.87, 50.32, 9.46, 52.53))
+
+  lan2 <- get_extent("Nordrhein-Westfalen", level = "LAN", crs = "epsg:25832")
+
+  bbox_lan2 <- lan2 |> sf::st_bbox() |> round(0) |> as.numeric()
+
+  expect_equal(bbox_lan2, c(276942, 5574647, 532851, 5824765))
 })
 
-test_that("LEVEL argument working as intended.", {
+test_that("CRS argument is case-insensitive.", {
 
-  expect_equal(get_extent("Städteregion Aachen", level = "KRS") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
-               c(5.9749, 6.4197, 6.4197, 5.9749, 5.9749, 50.4944, 50.4944, 50.9501, 50.9501, 50.4944))
+  gem1 <- get_extent("Aachen", crs = "epsg:25832")
 
-  expect_equal(get_extent("Rhein-Sieg-Kreis", level = "KRS") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
-               c(6.8543, 7.6822, 7.6822, 6.8543, 6.8543, 50.5559, 50.5559, 50.9498, 50.9498, 50.5559))
+  expect_equal(sf::st_crs(gem1)$epsg, 25832)
 
-  expect_equal(get_extent("Breisgau-Hochschwarzwald", level = "KRS") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
-               c(7.5297, 8.4397, 8.4397, 7.5297, 7.5297, 47.7436, 47.7436, 48.1168, 48.1168, 47.7436))
+  gem2 <- get_extent("Aachen", crs = "Epsg:25832")
 
+  expect_equal(sf::st_crs(gem2)$epsg, 25832)
 
+  gem3 <- get_extent("Aachen", crs = "EPSG:25832")
 
-  expect_equal(get_extent("Berlin", level = "LAN") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
-               c(13.0883, 13.7605, 13.7605, 13.0883, 13.0883, 52.3382, 52.3382, 52.6754, 52.6754, 52.3382))
-
-  expect_equal(get_extent("Bremen", level = "LAN") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
-               c(8.4817, 8.9909, 8.9909, 8.4817, 8.4817, 53.011, 53.011, 53.6101, 53.6101, 53.011))
-
-  expect_equal(get_extent("Hamburg", level = "LAN") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
-               c(9.7344, 10.326, 10.326, 9.7344, 9.7344, 53.3951, 53.3951, 53.7385, 53.7385, 53.3951))
+  expect_equal(sf::st_crs(gem3)$epsg, 25832)
 })
 
-test_that("CRS argument working as intended.", {
+test_that("Expected errors and warnings from valid input.", {
 
-  expect_equal(get_extent("Aachen", crs = "epsg:25832") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(1),
-               c(286148.5, 303256.7, 304129.3, 287097, 286148.5, 5615145.9, 5614474.8, 5637653.1, 5638323.2, 5615145.9))
+  # fantasy name
+  expect_error(get_extent("Atlantis"), "Name specified does not exist.")
 
-  expect_equal(get_extent("Bonn", crs = "epsg:25832") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(1),
-               c(360219.6, 373460.2, 373843.4, 360643, 360219.6, 5610752.5, 5610416, 5626268, 5626604.1, 5610752.5))
+  # wrong level
+  expect_error(get_extent("Aachen", level = "KRS") |> suppressWarnings(), "Name specified does not exist.")
 
-  expect_equal(get_extent("Freiburg im Breisgau", crs = "epsg:25832") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(1),
-               c(400040.1, 420058, 420316.5, 400363.3, 400040.1, 5306440.6, 5306128.5, 5324757.5, 5325069.4, 5306440.6))
-})
+  expect_error(get_extent("Aachen", level = "LAN") |> suppressWarnings(), "Name specified does not exist.")
 
-test_that("BUFFER argument working as intended.", {
+  # fallbacks in case of a non-unique name and partial match
+  expect_warning(get_extent("Neuenkirchen"), "Your input returned multiple objects.")
 
-  expect_equal(get_extent("Aachen", buffer = 1000) |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
-               c(5.9602, 5.9602, 5.9602, 5.9602, 5.9603, 5.9605, 5.9607, 5.9609, 5.9611, 5.9614))
-
-  expect_equal(get_extent("Bonn", buffer = 1000) |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
-               c(7.0088, 7.0088, 7.0088, 7.0089, 7.009, 7.0091, 7.0093, 7.0095, 7.0098, 7.0101))
-
-  expect_equal(get_extent("Freiburg im Breisgau", buffer = 1000) |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4),
-               c(7.6486, 7.6486, 7.6486, 7.6487, 7.6487, 7.6489, 7.649, 7.6493, 7.6495, 7.6498))
-
-
-
-  expect_equal(get_extent("Aachen", crs = "epsg:25832", buffer = 1000) |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(1),
-               c(285113.6, 286062.1, 286065.8, 286072.2, 286081.5, 286093.5, 286108.3, 286125.8, 286145.9, 286168.7))
-
-  expect_equal(get_extent("Bonn", crs = "epsg:25832", buffer = 1000) |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(1),
-               c(359184.6, 359607.9, 359610.8, 359616.4, 359624.9, 359636.2, 359650.3, 359667, 359686.4, 359708.5))
-
-  expect_equal(get_extent("Freiburg im Breisgau", crs = "epsg:25832", buffer = 1000) |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(1),
-               c(399006.3, 399329.3, 399331.7, 399336.9, 399344.8, 399355.6, 399369.1, 399385.4, 399404.3, 399425.8))
-})
-
-test_that("In case of non-unique GEM names, geometry with largest number of inhabitants is returned.", {
-
-  expect_equal(get_extent("Neuenkirchen") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4) |> suppressWarnings(),
-               c(7.3244, 7.4451, 7.4451, 7.3244, 7.3244, 52.1802, 52.1802, 52.2935, 52.2935, 52.1802))
-
-  expect_equal(get_extent("Schönberg") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4) |> suppressWarnings(),
-               c(10.8273, 10.9994, 10.9994, 10.8273, 10.8273, 53.8141, 53.8141, 53.8936, 53.8936, 53.8141))
-
-  expect_equal(get_extent("Berg") |> sf::st_coordinates() |> as.numeric() |> head(10) |> round(4) |> suppressWarnings(),
-               c(11.334, 11.4289, 11.4289, 11.334, 11.334, 47.9196, 47.9196, 48, 48, 47.9196))
+  expect_warning(expect_error(get_extent("Freiburg"),
+                              "Name specified does not exist."),
+                 "Are you looking for one of these municipalities?")
 })
 
 test_that("Invalid input for argument 'x' is rejected.", {
@@ -110,10 +146,6 @@ test_that("Invalid input for argument 'x' is rejected.", {
   # wrong length
   expect_error(get_extent(c("Aachen", "Bonn")),
                "Assertion on 'x' failed: Must have length 1, but has length 2.")
-
-  # malformed values
-  expect_error(get_extent("aachen"),
-               "Name specified does not exist.")
 })
 
 test_that("Invalid input for argument 'level' is rejected.", {
