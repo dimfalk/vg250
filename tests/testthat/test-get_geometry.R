@@ -46,6 +46,54 @@ test_that("Output is a valid single geometry.", {
   expect_equal(sf::st_crs(lan)$epsg, 4326)
 })
 
+test_that("Buffered and reprojected output is still a valid single geometry.", {
+
+  # GEM
+  gem <- get_geometry("Aachen", crs = "epsg:25832", buffer = 5000)
+
+  expect_s3_class(gem, "sfc")
+
+  expect_equal(sf::st_geometry_type(gem) |> as.character(), "POLYGON")
+
+  expect_length(gem, 1)
+
+  expect_true(sf::st_is_valid(gem))
+
+  expect_false(sf::st_is_empty(gem))
+
+  expect_equal(sf::st_crs(gem)$epsg, 25832)
+
+  # KRS
+  krs <- get_geometry("Städteregion Aachen", level = "KRS", crs = "epsg:25832", buffer = 5000)
+
+  expect_s3_class(krs, "sfc")
+
+  expect_equal(sf::st_geometry_type(krs) |> as.character(), "POLYGON")
+
+  expect_length(krs, 1)
+
+  expect_true(sf::st_is_valid(krs))
+
+  expect_false(sf::st_is_empty(krs))
+
+  expect_equal(sf::st_crs(krs)$epsg, 25832)
+
+  # LAN
+  lan <- get_geometry("Nordrhein-Westfalen", level = "LAN", crs = "epsg:25832", buffer = 5000)
+
+  expect_s3_class(lan, "sfc")
+
+  expect_equal(sf::st_geometry_type(lan) |> as.character(), "POLYGON")
+
+  expect_length(lan, 1)
+
+  expect_true(sf::st_is_valid(lan))
+
+  expect_false(sf::st_is_empty(lan))
+
+  expect_equal(sf::st_crs(lan)$epsg, 25832)
+})
+
 test_that("Bounding boxes for diff. crs are plausible.", {
 
   # GEM
@@ -176,6 +224,8 @@ test_that("Non-unique GEM names resolve to the municipality with the largest pop
   expect_equal(bbox_gem3, c(11.03, 49.18, 11.22, 49.30))
 })
 
+
+
 test_that("Invalid input for argument 'x' is rejected.", {
 
   # NULL, NA, length zero
@@ -277,4 +327,35 @@ test_that("Invalid input for argument 'crs' is rejected.", {
 
   expect_error(get_geometry("Aachen", crs = "epsg:1234567"),
                "Assertion on 'crs' failed: Must comply to pattern.")
+})
+
+test_that("Invalid input for argument 'buffer' is rejected.", {
+
+  # NULL, NA, length zero
+  expect_error(get_geometry("Aachen", buffer = NULL),
+               "Assertion on 'buffer' failed: Must be of type 'numeric', not 'NULL'.")
+
+  expect_error(get_geometry("Aachen", buffer = NA_real_),
+               "Assertion on 'buffer' failed: Contains missing values.")
+
+  expect_error(get_geometry("Aachen", buffer = numeric(0)),
+               "Assertion on 'buffer' failed: Must have length 1, but has length 0.")
+
+  # wrong type
+  expect_error(get_geometry("Aachen", buffer = "xyz"),
+               "Assertion on 'buffer' failed: Must be of type 'numeric', not 'character'.")
+
+  expect_error(get_geometry("Aachen", buffer = TRUE),
+               "Assertion on 'buffer' failed: Must be of type 'numeric', not 'logical'.")
+
+  # wrong length
+  expect_error(get_geometry("Aachen", buffer = c(1, 2)),
+               "Assertion on 'buffer' failed: Must have length 1, but has length 2.")
+
+  # malformed values
+  expect_error(get_geometry("Aachen", buffer = -0.1),
+               "Assertion on 'buffer' failed: Element 1 is not >= 0.")
+
+  expect_error(get_geometry("Aachen", buffer = 50000.1),
+               "Assertion on 'buffer' failed: Element 1 is not <= 50000.")
 })

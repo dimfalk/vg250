@@ -39,6 +39,8 @@ test_that("Fallbacks working as intended.", {
   expect_warning(is_present("Freiburg"), "Your input did not return any objects.")
 })
 
+
+
 test_that("Invalid input for argument 'x' is rejected.", {
 
   # NULL, NA, length zero

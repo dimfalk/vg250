@@ -13,7 +13,7 @@ get_geometry(x = NULL, level = "GEM", crs = "epsg:4326", buffer = 0)
 
 \item{crs}{character. Spatial Reference System Identifier.}
 
-\item{buffer}{numeric. Margin extension in meters. Without buffering per default.}
+\item{buffer}{numeric. Margin extension in meters (based on EPSG:3034). Without buffering per default.}
 }
 \value{
 Geometry set of class \code{sfc_POLYGON} or \code{sfc_MULTIPOLYGON}.

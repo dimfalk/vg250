@@ -121,6 +121,8 @@ test_that("Expected errors and warnings from valid input.", {
                  "Are you looking for one of these municipalities?")
 })
 
+
+
 test_that("Invalid input for argument 'x' is rejected.", {
 
   # NULL, NA, length zero

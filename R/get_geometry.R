@@ -5,7 +5,7 @@
 #' @param x character. Name of administrative area.
 #' @param level character. Relevant administrative level.
 #' @param crs character. Spatial Reference System Identifier.
-#' @param buffer numeric. Margin extension in meters. Without buffering per default.
+#' @param buffer numeric. Margin extension in meters (based on EPSG:3034). Without buffering per default.
 #'
 #' @return Geometry set of class `sfc_POLYGON` or `sfc_MULTIPOLYGON`.
 #' @export
@@ -42,7 +42,11 @@ get_geometry <- function(x = NULL,
                               ignore.case = TRUE,
                               any.missing = FALSE)
 
-  checkmate::assert_numeric(buffer, len = 1, lower = 0, upper = 50000)
+  checkmate::assert_numeric(buffer,
+                            len = 1,
+                            lower = 0,
+                            upper = 50000,
+                            any.missing = FALSE)
 
   # ----------------------------------------------------------------------------
 
