@@ -1,5 +1,34 @@
 ## code to prepare `vg250` dataset goes here
 
+# check for dataset update -----------------------------------------------------
+
+url <- paste0("https://gdz.bkg.bund.de/index.php/default/",
+              "verwaltungsgebiete-1-250-000-mit-einwohnerzahlen-stand-31-12-vg250-ew-31-12.html")
+
+txt <- rvest::read_html(url) |> rvest::html_text2()
+
+remote <- stringr::str_match(txt,
+                             pattern = "Aktualit\u00e4tsstand:\\s*(\\d{2}\\.\\d{2}\\.\\d{4})")[, 2] |>
+  as.Date(format = "%d.%m.%Y")
+
+# version currently stored in the package
+local <- readr::read_lines("data-raw/aktualitaet.txt", skip_empty_rows = TRUE) |>
+  as.Date(format = "%d.%m.%Y")
+
+# throw info
+if (local == remote) {
+
+  message("{vg250} dataset release (", local, ") is up to date. Nothing to do!")
+
+} else if (remote > local) {
+
+  message("{vg250} dataset release (", local, ") differs from BKG source (", remote, "). Proceed with update!")
+}
+
+
+
+# download dataset -------------------------------------------------------------
+
 fname <- "vg250-ew_12-31.utm32s.shape.ebenen.zip"
 
 base_url <- paste0("https://daten.gdz.bkg.bund.de/produkte/vg/vg250-ew_ebenen_1231/aktuell/", fname)

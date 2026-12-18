@@ -1,7 +1,7 @@
 Package: vg250
 Title: R Interface for VG250 Dataset
 Version: 0.5.34
-Date: 2026-12-17
+Date: 2026-12-18
 Authors@R: 
     person("Dimitri", "Falk", role = c("aut", "cre"), email = "falk.dimitri@eglv.de")
 Description: Obtain feature geometries, bounding boxes and centroids of 
