@@ -3,3 +3,6 @@
 
 #' @import sf
 NULL
+
+#' @importFrom rlang .data
+NULL

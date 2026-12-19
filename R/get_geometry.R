@@ -50,7 +50,7 @@ get_geometry <- function(x = NULL,
 
   # ----------------------------------------------------------------------------
 
-  feat <- dplyr::filter(vg250, get(level) == x)
+  feat <- dplyr::filter(vg250, .data[[level]] == x)
 
   # filter to presumably most relevant object, i.e. with the largest population
   if (level == "GEM" && nrow(feat) > 1) {

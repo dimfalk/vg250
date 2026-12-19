@@ -1,6 +1,6 @@
 Package: vg250
 Title: R Interface for VG250 Dataset
-Version: 0.5.38
+Version: 0.5.39
 Date: 2026-12-19
 Authors@R: 
     person("Dimitri", "Falk", role = c("aut", "cre"), email = "falk.dimitri@eglv.de")
@@ -13,6 +13,7 @@ Depends: R (>= 4.2.0)
 Imports: 
     checkmate,
     dplyr,
+    rlang,
     sf,
     stringr
 Suggests: 
