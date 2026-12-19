@@ -1,16 +1,17 @@
-#' Get original geometry information of the object queried from the dataset
+#' Get original geometry information of the polygon object queried from the dataset
 #'
 #' `r lifecycle::badge("stable")`
 #'
 #' @param x character. Name of administrative area.
 #' @param level character. Relevant administrative level.
 #' @param crs character. Spatial Reference System Identifier.
-#' @param buffer numeric. Margin extension in meters (based on EPSG:3034). Without buffering per default.
+#' @param buffer numeric. Margin extension in meters (based on EPSG:3034).
+#'     Without buffering per default.
 #'
 #' @return Geometry set of class `sfc_POLYGON` or `sfc_MULTIPOLYGON`.
 #' @export
 #'
-#' @seealso [get_centroid()], [get_extent()]
+#' @seealso [get_point()], [get_bbox()]
 #'
 #' @examples
 #' get_geometry("Aachen")

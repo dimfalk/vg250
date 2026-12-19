@@ -24,13 +24,13 @@ vg250 aims to provide access to VG250 dataset in order to derive spatial
 information for a chosen administrative level for various applications.
 
 Since I found myself in the need of spatial information on a municipality level 
-(geometry, extent, centroids) for convenience reasons quite often, the decision 
+(original geometry, bounding box, points) for convenience reasons quite often, the decision 
 was made to centralize associated data and functions based on `{sf}` in a 
 separate package to simplify access and maintenance.
 
 ## Installation
 
-You can install the development version of vg250 with:
+You can install the development version of {vg250} with:
 
 ``` r
 # install.packages("pak")
@@ -48,19 +48,19 @@ library("vg250")
 Just to provide a few quick insights on the use of this package:
 
 ```{r example}
-# fetch data
 name <- "Aachen"
 
-ext <- get_extent(name)
+# fetch data
+ext <- get_bbox(name)
 ext
 
-buff <- get_extent(name, buffer = 5000)
+buff <- get_bbox(name, buffer = 5000)
 buff
 
 geom <- get_geometry(name)
 geom
 
-p <- get_centroid(name)
+p <- get_point(name)
 p
 
 # inspect visually

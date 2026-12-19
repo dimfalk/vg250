@@ -1,4 +1,4 @@
-#' Get centroid of the object queried from the dataset
+#' Get point representation of the polygon object queried from the dataset
 #'
 #' `r lifecycle::badge("stable")`
 #'
@@ -9,16 +9,16 @@
 #' @return Geometry set of class `sfc_POINT`.
 #' @export
 #'
-#' @seealso [get_geometry()], [get_extent()]
+#' @seealso [get_geometry()], [get_bbox()]
 #'
 #' @examples
-#' get_centroid("Aachen")
-#' get_centroid("Aachen", crs = "epsg:25832")
+#' get_point("Aachen")
+#' get_point("Aachen", crs = "epsg:25832")
 #'
-#' get_centroid("Städteregion Aachen", level = "KRS")
-get_centroid <- function(x = NULL,
-                         level = "GEM",
-                         crs = "epsg:4326") {
+#' get_point("Städteregion Aachen", level = "KRS")
+get_point <- function(x = NULL,
+                      level = "GEM",
+                      crs = "epsg:4326") {
 
   # check arguments ------------------------------------------------------------
 
@@ -50,7 +50,8 @@ get_centroid <- function(x = NULL,
   }
 
   p <- sf::st_union(feat) |>
-    sf::st_centroid() |>
+    sf::st_point_on_surface() |>
+    suppressWarnings() |>
     sf::st_transform(crs)
 
   p

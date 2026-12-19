@@ -5,7 +5,7 @@
 \alias{vg250-package}
 \title{vg250: R Interface for VG250 Dataset}
 \description{
-Obtain feature geometries, bounding boxes and centroids of administrative areas of Germany on a municipality, district or state level.
+Obtain feature geometries, bounding boxes and representative points of administrative areas of Germany on a municipality, district or state level.
 }
 \author{
 \strong{Maintainer}: Dimitri Falk \email{falk.dimitri@eglv.de}

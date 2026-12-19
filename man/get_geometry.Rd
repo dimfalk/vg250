@@ -2,7 +2,7 @@
 % Please edit documentation in R/get_geometry.R
 \name{get_geometry}
 \alias{get_geometry}
-\title{Get original geometry information of the object queried from the dataset}
+\title{Get original geometry information of the polygon object queried from the dataset}
 \usage{
 get_geometry(x = NULL, level = "GEM", crs = "epsg:4326", buffer = 0)
 }
@@ -13,7 +13,8 @@ get_geometry(x = NULL, level = "GEM", crs = "epsg:4326", buffer = 0)
 
 \item{crs}{character. Spatial Reference System Identifier.}
 
-\item{buffer}{numeric. Margin extension in meters (based on EPSG:3034). Without buffering per default.}
+\item{buffer}{numeric. Margin extension in meters (based on EPSG:3034).
+Without buffering per default.}
 }
 \value{
 Geometry set of class \code{sfc_POLYGON} or \code{sfc_MULTIPOLYGON}.
@@ -29,5 +30,5 @@ get_geometry("Aachen", crs = "epsg:25832", buffer = 5000)
 get_geometry("Städteregion Aachen", level = "KRS")
 }
 \seealso{
-\code{\link[=get_centroid]{get_centroid()}}, \code{\link[=get_extent]{get_extent()}}
+\code{\link[=get_point]{get_point()}}, \code{\link[=get_bbox]{get_bbox()}}
 }

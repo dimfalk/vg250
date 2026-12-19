@@ -1,11 +1,11 @@
 Package: vg250
 Title: R Interface for VG250 Dataset
-Version: 0.5.34
+Version: 0.5.35
 Date: 2026-12-18
 Authors@R: 
     person("Dimitri", "Falk", role = c("aut", "cre"), email = "falk.dimitri@eglv.de")
-Description: Obtain feature geometries, bounding boxes and centroids of 
-    administrative areas of Germany on a municipality, district or state level.
+Description: Obtain feature geometries, bounding boxes and representative points 
+    of administrative areas of Germany on a municipality, district or state level.
 License: AGPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

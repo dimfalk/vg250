@@ -13,14 +13,14 @@ vg250 aims to provide access to VG250 dataset in order to derive spatial
 information for a chosen administrative level for various applications.
 
 Since I found myself in the need of spatial information on a
-municipality level (geometry, extent, centroids) for convenience reasons
-quite often, the decision was made to centralize associated data and
-functions based on `{sf}` in a separate package to simplify access and
-maintenance.
+municipality level (original geometry, bounding box, points) for
+convenience reasons quite often, the decision was made to centralize
+associated data and functions based on `{sf}` in a separate package to
+simplify access and maintenance.
 
 ## Installation
 
-You can install the development version of vg250 with:
+You can install the development version of {vg250} with:
 
 ``` r
 # install.packages("pak")
@@ -31,7 +31,7 @@ and load the package via
 
 ``` r
 library("vg250")
-#> 0.5.26
+#> 0.5.35
 ```
 
 ## Getting started
@@ -39,10 +39,10 @@ library("vg250")
 Just to provide a few quick insights on the use of this package:
 
 ``` r
-# fetch data
 name <- "Aachen"
 
-ext <- get_extent(name)
+# fetch data
+ext <- get_bbox(name)
 ext
 #> Geometry set for 1 feature 
 #> Geometry type: POLYGON
@@ -51,7 +51,7 @@ ext
 #> Geodetic CRS:  WGS 84
 #> POLYGON ((5.974861 50.64886, 6.216912 50.64886,...
 
-buff <- get_extent(name, buffer = 5000)
+buff <- get_bbox(name, buffer = 5000)
 buff
 #> Geometry set for 1 feature 
 #> Geometry type: POLYGON
@@ -69,14 +69,16 @@ geom
 #> Geodetic CRS:  WGS 84
 #> MULTIPOLYGON (((6.191826 50.66296, 6.191057 50....
 
-p <- get_centroid(name)
+p <- get_point(name)
+#> Warning in st_point_on_surface.sfc(sf::st_union(feat)): st_point_on_surface may
+#> not give correct results for longitude/latitude data
 p
 #> Geometry set for 1 feature 
 #> Geometry type: POINT
 #> Dimension:     XY
-#> Bounding box:  xmin: 6.109715 ymin: 50.75954 xmax: 6.109715 ymax: 50.75954
+#> Bounding box:  xmin: 6.111498 ymin: 50.75994 xmax: 6.111498 ymax: 50.75994
 #> Geodetic CRS:  WGS 84
-#> POINT (6.109715 50.75954)
+#> POINT (6.111498 50.75994)
 
 # inspect visually
 library("ggplot2")
@@ -117,12 +119,12 @@ sf::st_intersection(vg250, p)
 #> Simple feature collection with 1 feature and 5 fields
 #> Geometry type: POINT
 #> Dimension:     XY
-#> Bounding box:  xmin: 6.109715 ymin: 50.75954 xmax: 6.109715 ymax: 50.75954
+#> Bounding box:  xmin: 6.111498 ymin: 50.75994 xmax: 6.111498 ymax: 50.75994
 #> Geodetic CRS:  WGS 84
 #> # A tibble: 1 × 6
 #>   GEM    KRS                 LAN             EWZ   KFL                geom
 #> * <chr>  <chr>               <chr>         <dbl> <dbl>         <POINT [°]>
-#> 1 Aachen Städteregion Aachen Nordrhein-W… 263703  161. (6.109715 50.75954)
+#> 1 Aachen Städteregion Aachen Nordrhein-W… 263703  161. (6.111498 50.75994)
 
 # construct API queries
 sf::st_bbox(ext) |> as.numeric() |> round(4) |> paste0(collapse = ",") |> paste0("&bbox=", x = _)

@@ -1,27 +1,28 @@
-#' Get bounding box information of the object queried from the dataset
+#' Get bounding box representation of the polygon object queried from the dataset
 #'
 #' `r lifecycle::badge("stable")`
 #'
 #' @param x character. Name of administrative area.
 #' @param level character. Relevant administrative level.
 #' @param crs character. Spatial Reference System Identifier.
-#' @param buffer numeric. Margin extension in meters (based on EPSG:3034). Without buffering per default.
+#' @param buffer numeric. Margin extension in meters (based on EPSG:3034).
+#'     Without buffering per default.
 #'
 #' @return Geometry set of class `sfc_POLYGON`.
 #' @export
 #'
-#' @seealso [get_geometry()], [get_centroid()]
+#' @seealso [get_geometry()], [get_point()]
 #'
 #' @examples
-#' get_extent("Aachen")
-#' get_extent("Aachen", crs = "epsg:25832")
-#' get_extent("Aachen", crs = "epsg:25832", buffer = 5000)
+#' get_bbox("Aachen")
+#' get_bbox("Aachen", crs = "epsg:25832")
+#' get_bbox("Aachen", crs = "epsg:25832", buffer = 5000)
 #'
-#' get_extent("Städteregion Aachen", level = "KRS")
-get_extent <- function(x = NULL,
-                       level = "GEM",
-                       crs = "epsg:4326",
-                       buffer = 0) {
+#' get_bbox("Städteregion Aachen", level = "KRS")
+get_bbox <- function(x = NULL,
+                     level = "GEM",
+                     crs = "epsg:4326",
+                     buffer = 0) {
 
   # check arguments ------------------------------------------------------------
 
