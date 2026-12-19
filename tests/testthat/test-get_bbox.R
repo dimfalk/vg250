@@ -99,41 +99,41 @@ test_that("Bounding boxes for diff. crs are plausible.", {
   # GEM
   gem1 <- get_bbox("Aachen")
 
-  bbox_gem1 <- gem1 |> sf::st_bbox() |> round(2) |> as.numeric()
+  bbox_gem1 <- gem1 |> sf::st_bbox() |> as.numeric() |> round(2)
 
-  expect_equal(bbox_gem1, c(5.97, 50.65, 6.22, 50.86))
+  expect_equal(bbox_gem1, c(5.97, 50.64, 6.22, 50.86))
 
   gem2 <- get_bbox("Aachen", crs = "epsg:25832")
 
-  bbox_gem2 <- gem2 |> sf::st_bbox() |> round(0) |> as.numeric()
+  bbox_gem2 <- gem2 |> sf::st_bbox() |> as.numeric() |> round(0)
 
-  expect_equal(bbox_gem2, c(286148, 5614475, 304129, 5638323))
+  expect_equal(bbox_gem2, c(286827, 5614563, 303464, 5638096))
 
   # KRS
   krs1 <- get_bbox("Städteregion Aachen", level = "KRS")
 
-  bbox_krs1 <- krs1 |> sf::st_bbox() |> round(2) |> as.numeric()
+  bbox_krs1 <- krs1 |> sf::st_bbox() |> as.numeric() |> round(2)
 
-  expect_equal(bbox_krs1, c(5.97, 50.49, 6.42, 50.95))
+  expect_equal(bbox_krs1, c(5.97, 50.49, 6.43, 50.95))
 
   krs2 <- get_bbox("Städteregion Aachen", level = "KRS", crs = "epsg:25832")
 
-  bbox_krs2 <- krs2 |> sf::st_bbox() |> round(0) |> as.numeric()
+  bbox_krs2 <- krs2 |> sf::st_bbox() |> as.numeric() |> round(0)
 
-  expect_equal(bbox_krs2, c(285447, 5596780, 318760, 5648638))
+  expect_equal(bbox_krs2, c(286827, 5597274, 317434, 5648028))
 
   # LAN
   lan1 <- get_bbox("Nordrhein-Westfalen", level = "LAN")
 
-  bbox_lan1 <- lan1 |> sf::st_bbox() |> round(2) |> as.numeric()
+  bbox_lan1 <- lan1 |> sf::st_bbox() |> as.numeric() |> round(2)
 
-  expect_equal(bbox_lan1, c(5.87, 50.32, 9.46, 52.53))
+  expect_equal(bbox_lan1, c(5.77, 50.31, 9.47, 52.53))
 
   lan2 <- get_bbox("Nordrhein-Westfalen", level = "LAN", crs = "epsg:25832")
 
-  bbox_lan2 <- lan2 |> sf::st_bbox() |> round(0) |> as.numeric()
+  bbox_lan2 <- lan2 |> sf::st_bbox() |> as.numeric() |> round(0)
 
-  expect_equal(bbox_lan2, c(276942, 5574647, 532851, 5824765))
+  expect_equal(bbox_lan2, c(280371, 5577716, 531781, 5820206))
 })
 
 test_that("CRS argument is case-insensitive.", {

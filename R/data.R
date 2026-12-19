@@ -13,7 +13,7 @@
 #'   \item{geom}{sfc_GEOMETRY. Coordinates.}
 #' }
 #'
-#' @note Last access: 2026-12-03
+#' @note Last access: 2026-12-19
 #' @note License: Data licence Germany – attribution – version 2.0
 #' @note Copyright: GeoBasis-DE / BKG 2026 (modified)
 #'

@@ -21,12 +21,10 @@ test_that("vg250 has the expected structure.", {
   expect_true(is.numeric(vg250$KFL))
 
   # geometry
-  expect_equal(sf::st_crs(vg250)$epsg, 4326)
+  expect_equal(sf::st_crs(vg250)$epsg, 25832)
 
-  expect_equal(sf::st_bbox(vg250) |> as.numeric(), c(5.8662504,
-                                                     47.2701236,
-                                                     15.0418157,
-                                                     55.0587777))
+  expect_equal(sf::st_bbox(vg250) |> as.numeric() |> round(0),
+               c(280371, 5235856, 921292, 6101487))
 
   expect_true(all(sf::st_geometry_type(vg250) %in% c("POLYGON", "MULTIPOLYGON")))
 

@@ -99,39 +99,39 @@ test_that("Bounding boxes for diff. crs are plausible.", {
   # GEM
   gem1 <- get_geometry("Aachen")
 
-  bbox_gem1 <- gem1 |> sf::st_bbox() |> round(2) |> as.numeric()
+  bbox_gem1 <- gem1 |> sf::st_bbox() |> as.numeric() |> round(2)
 
   expect_equal(bbox_gem1, c(5.97, 50.65, 6.22, 50.86))
 
   gem2 <- get_geometry("Aachen", crs = "epsg:25832")
 
-  bbox_gem2 <- gem2 |> sf::st_bbox() |> round(0) |> as.numeric()
+  bbox_gem2 <- gem2 |> sf::st_bbox() |> as.numeric() |> round(0)
 
   expect_equal(bbox_gem2, c(286827, 5614563, 303464, 5638096))
 
   # KRS
   krs1 <- get_geometry("Städteregion Aachen", level = "KRS")
 
-  bbox_krs1 <- krs1 |> sf::st_bbox() |> round(2) |> as.numeric()
+  bbox_krs1 <- krs1 |> sf::st_bbox() |> as.numeric() |> round(2)
 
   expect_equal(bbox_krs1, c(5.97, 50.49, 6.42, 50.95))
 
   krs2 <- get_geometry("Städteregion Aachen", level = "KRS", crs = "epsg:25832")
 
-  bbox_krs2 <- krs2 |> sf::st_bbox() |> round(0) |> as.numeric()
+  bbox_krs2 <- krs2 |> sf::st_bbox() |> as.numeric() |> round(0)
 
   expect_equal(bbox_krs2, c(286827, 5597274, 317434, 5648028))
 
   # LAN
   lan1 <- get_geometry("Nordrhein-Westfalen", level = "LAN")
 
-  bbox_lan1 <- lan1 |> sf::st_bbox() |> round(2) |> as.numeric()
+  bbox_lan1 <- lan1 |> sf::st_bbox() |> as.numeric() |> round(2)
 
   expect_equal(bbox_lan1, c(5.87, 50.32, 9.46, 52.53))
 
   lan2 <- get_geometry("Nordrhein-Westfalen", level = "LAN", crs = "epsg:25832")
 
-  bbox_lan2 <- lan2 |> sf::st_bbox() |> round(0) |> as.numeric()
+  bbox_lan2 <- lan2 |> sf::st_bbox() |> as.numeric() |> round(0)
 
   expect_equal(bbox_lan2, c(280371, 5577716, 531781, 5820206))
 })
@@ -191,7 +191,7 @@ test_that("Non-unique GEM names resolve to the municipality with the largest pop
 
   comp1 <- vg250 |> dplyr::filter(GEM == name1) |> dplyr::filter(EWZ == max(EWZ)) |> sf::st_union()
 
-  expect_equal(gem1, comp1)
+  expect_equal(gem1, sf::st_transform(comp1, "epsg:4326")) # TODO
 
   bbox_gem1 <- gem1 |> sf::st_bbox() |> round(2) |> as.numeric()
 
@@ -204,7 +204,7 @@ test_that("Non-unique GEM names resolve to the municipality with the largest pop
 
   comp2 <- vg250 |> dplyr::filter(GEM == name2) |> dplyr::filter(EWZ == max(EWZ)) |> sf::st_union()
 
-  expect_equal(gem2, comp2)
+  expect_equal(gem2, sf::st_transform(comp2, "epsg:4326")) # TODO
 
   bbox_gem2 <- gem2 |> sf::st_bbox() |> round(2) |> as.numeric()
 
@@ -217,7 +217,7 @@ test_that("Non-unique GEM names resolve to the municipality with the largest pop
 
   comp3 <- vg250 |> dplyr::filter(GEM == name3) |> dplyr::filter(EWZ == max(EWZ)) |> sf::st_union()
 
-  expect_equal(gem3, comp3)
+  expect_equal(gem3, sf::st_transform(comp3, "epsg:4326")) # TODO
 
   bbox_gem3 <- gem3 |> sf::st_bbox() |> round(2) |> as.numeric()
 

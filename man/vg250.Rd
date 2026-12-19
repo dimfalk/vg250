@@ -27,7 +27,7 @@ vg250
 VG250 product provided by the Federal Agency for Cartography and Geodesy, Germany
 }
 \note{
-Last access: 2026-12-03
+Last access: 2026-12-19
 
 License: Data licence Germany – attribution – version 2.0
 

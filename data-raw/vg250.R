@@ -86,7 +86,6 @@ atab <- sf::st_drop_geometry(vg250_gemkrslan) |>
 # discard "zero area" polygons (= water bodies at coastal areas)
 vg250 <- sf::st_as_sf(atab, geom) |>
   dplyr::filter(KFL > 0) |>
-  sf::st_transform("epsg:4326") |>
   sf::st_make_valid()
 
 attr(vg250, "version") <- version

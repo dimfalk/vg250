@@ -51,41 +51,41 @@ test_that("Coordinates for diff. crs are plausible.", {
   # GEM
   gem1 <- get_point("Aachen")
 
-  coords_gem1 <- gem1 |> sf::st_coordinates() |> round(2) |> as.numeric()
+  coords_gem1 <- gem1 |> sf::st_coordinates() |> as.numeric() |> round(2)
 
   expect_equal(coords_gem1, c(6.11, 50.76))
 
   gem2 <- get_point("Aachen", crs = "epsg:25832")
 
-  coords_gem2 <- gem2 |> sf::st_coordinates() |> round(0) |> as.numeric()
+  coords_gem2 <- gem2 |> sf::st_coordinates() |> as.numeric() |> round(0)
 
-  expect_equal(coords_gem2, c(296288, 5627108))
+  expect_equal(coords_gem2, c(296253, 5627084))
 
   # KRS
   krs1 <- get_point("Städteregion Aachen", level = "KRS")
 
-  coords_krs1 <- krs1 |> sf::st_coordinates() |> round(2) |> as.numeric()
+  coords_krs1 <- krs1 |> sf::st_coordinates() |> as.numeric() |> round(2)
 
   expect_equal(coords_krs1, c(6.22, 50.72))
 
   krs2 <- get_point("Städteregion Aachen", level = "KRS", crs = "epsg:25832")
 
-  coords_krs2 <- krs2 |> sf::st_coordinates() |> round(0) |> as.numeric()
+  coords_krs2 <- krs2 |> sf::st_coordinates() |> as.numeric() |> round(0)
 
-  expect_equal(coords_krs2, c(303640, 5622623))
+  expect_equal(coords_krs2, c(303837, 5622651))
 
   # LAN
   lan1 <- get_point("Nordrhein-Westfalen", level = "LAN")
 
-  coords_lan1 <- lan1 |> sf::st_coordinates() |> round(2) |> as.numeric()
+  coords_lan1 <- lan1 |> sf::st_coordinates() |> as.numeric() |> round(2)
 
-  expect_equal(coords_lan1, c(7.58, 51.43))
+  expect_equal(coords_lan1, c(7.56, 51.43))
 
   lan2 <- get_point("Nordrhein-Westfalen", level = "LAN", crs = "epsg:25832")
 
-  coords_lan2 <- lan2 |> sf::st_coordinates() |> round(0) |> as.numeric()
+  coords_lan2 <- lan2 |> sf::st_coordinates() |> as.numeric() |> round(0)
 
-  expect_equal(coords_lan2, c(401297, 5698181))
+  expect_equal(coords_lan2, c(400189, 5698964))
 })
 
 test_that("CRS argument is case-insensitive.", {
