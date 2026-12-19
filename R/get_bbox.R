@@ -5,7 +5,7 @@
 #' @param x character. Name of administrative area.
 #' @param level character. Relevant administrative level.
 #' @param crs character. Spatial Reference System Identifier (EPSG).
-#' @param buffer numeric. Margin extension in meters (based on EPSG:3034). Without buffering per default.
+#' @param buffer numeric. Margin extension in meters. Without buffering per default.
 #'
 #' @return Geometry set of class `sfc_POLYGON`.
 #' @export
@@ -58,17 +58,19 @@ get_bbox <- function(x = NULL,
     feat <- dplyr::filter(feat, EWZ == max(EWZ))
   }
 
-  bbox <- sf::st_bbox(feat) |>
-    sf::st_as_sfc() |>
-    sf::st_transform(crs)
+  bbox <- sf::st_bbox(feat) |> sf::st_as_sfc()
 
   # eventually extend margins according to specification
   if (buffer > 0) {
 
-    # NOTE: temporarily fixes an s2 related issue in dimfalk/vg250#14, see also r-spatial/sf#1692
-    bbox <- sf::st_transform(bbox, "epsg:3034") |>
-      sf::st_buffer(dist = buffer) |>
-      sf::st_transform(crs)
+    # NOTE: temporarily fixes an s2 related issue in r-spatial/sf#1692
+    bbox <- sf::st_transform(bbox, "epsg:25832") |> sf::st_buffer(dist = buffer)
+  }
+
+  # eventually reproject geometry to target crs
+  if (sf::st_crs(bbox) != sf::st_crs(crs)) {
+
+    bbox <- sf::st_transform(bbox, crs)
   }
 
   bbox

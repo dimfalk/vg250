@@ -31,7 +31,7 @@ and load the package via
 
 ``` r
 library("vg250")
-#> 0.5.37
+#> 0.5.38
 ```
 
 ## Getting started
@@ -56,9 +56,9 @@ buff
 #> Geometry set for 1 feature 
 #> Geometry type: POLYGON
 #> Dimension:     XY
-#> Bounding box:  xmin: 281647.7 ymin: 5609384 xmax: 308642.4 ymax: 5643274
+#> Bounding box:  xmin: 281826.6 ymin: 5609563 xmax: 308464.1 ymax: 5643096
 #> Projected CRS: ETRS89 / UTM zone 32N
-#> POLYGON ((281647.7 5614563, 281647.7 5638096, 2...
+#> POLYGON ((281826.6 5614563, 281826.6 5638096, 2...
 
 geom <- get_geometry(name)
 geom
