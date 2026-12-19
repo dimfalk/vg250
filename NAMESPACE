@@ -3,6 +3,5 @@
 export(get_bbox)
 export(get_geometry)
 export(get_point)
-export(is_present)
 import(sf)
 importFrom(rlang,.data)

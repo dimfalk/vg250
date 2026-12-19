@@ -1,12 +1,12 @@
-#' Check whether given name of the administrative area is present in the dataset at the chosen level
-#'
-#' `r lifecycle::badge("stable")`
+#' Check whether given name of an administrative area is present at the chosen level
 #'
 #' @param x character. Name of administrative area.
 #' @param level character. Relevant administrative level.
 #'
 #' @return logical.
-#' @export
+#' @noRd
+#'
+#' @keywords internal
 #'
 #' @examples
 #' # municipalities
