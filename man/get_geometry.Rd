@@ -4,17 +4,16 @@
 \alias{get_geometry}
 \title{Get original geometry information of the polygon object queried from the dataset}
 \usage{
-get_geometry(x = NULL, level = "GEM", crs = "epsg:4326", buffer = 0)
+get_geometry(x = NULL, level = "GEM", crs = "epsg:25832", buffer = 0)
 }
 \arguments{
 \item{x}{character. Name of administrative area.}
 
 \item{level}{character. Relevant administrative level.}
 
-\item{crs}{character. Spatial Reference System Identifier.}
+\item{crs}{character. Spatial Reference System Identifier (EPSG).}
 
-\item{buffer}{numeric. Margin extension in meters (based on EPSG:3034).
-Without buffering per default.}
+\item{buffer}{numeric. Margin extension in meters (based on EPSG:3034). Without buffering per default.}
 }
 \value{
 Geometry set of class \code{sfc_POLYGON} or \code{sfc_MULTIPOLYGON}.
@@ -24,8 +23,8 @@ Geometry set of class \code{sfc_POLYGON} or \code{sfc_MULTIPOLYGON}.
 }
 \examples{
 get_geometry("Aachen")
-get_geometry("Aachen", crs = "epsg:25832")
-get_geometry("Aachen", crs = "epsg:25832", buffer = 5000)
+get_geometry("Aachen", buffer = 5000)
+get_geometry("Aachen", crs = "epsg:4326")
 
 get_geometry("Städteregion Aachen", level = "KRS")
 }

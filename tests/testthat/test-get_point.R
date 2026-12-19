@@ -13,7 +13,7 @@ test_that("Output is a valid single geometry.", {
 
   expect_false(sf::st_is_empty(gem))
 
-  expect_equal(sf::st_crs(gem)$epsg, 4326)
+  expect_equal(sf::st_crs(gem)$epsg, 25832)
 
   # KRS
   krs <- get_point("Städteregion Aachen", level = "KRS")
@@ -28,7 +28,7 @@ test_that("Output is a valid single geometry.", {
 
   expect_false(sf::st_is_empty(krs))
 
-  expect_equal(sf::st_crs(krs)$epsg, 4326)
+  expect_equal(sf::st_crs(krs)$epsg, 25832)
 
   # LAN
   lan <- get_point("Nordrhein-Westfalen", level = "LAN")
@@ -43,7 +43,7 @@ test_that("Output is a valid single geometry.", {
 
   expect_false(sf::st_is_empty(lan))
 
-  expect_equal(sf::st_crs(lan)$epsg, 4326)
+  expect_equal(sf::st_crs(lan)$epsg, 25832)
 })
 
 test_that("Coordinates for diff. crs are plausible.", {
@@ -51,56 +51,56 @@ test_that("Coordinates for diff. crs are plausible.", {
   # GEM
   gem1 <- get_point("Aachen")
 
-  coords_gem1 <- gem1 |> sf::st_coordinates() |> as.numeric() |> round(2)
+  coords_gem1 <- gem1 |> sf::st_coordinates() |> as.numeric() |> round(0)
 
-  expect_equal(coords_gem1, c(6.11, 50.76))
+  expect_equal(coords_gem1, c(296253, 5627084))
 
-  gem2 <- get_point("Aachen", crs = "epsg:25832")
+  gem2 <- get_point("Aachen", crs = "epsg:4326")
 
-  coords_gem2 <- gem2 |> sf::st_coordinates() |> as.numeric() |> round(0)
+  coords_gem2 <- gem2 |> sf::st_coordinates() |> as.numeric() |> round(2)
 
-  expect_equal(coords_gem2, c(296253, 5627084))
+  expect_equal(coords_gem2, c(6.11, 50.76))
 
   # KRS
   krs1 <- get_point("Städteregion Aachen", level = "KRS")
 
-  coords_krs1 <- krs1 |> sf::st_coordinates() |> as.numeric() |> round(2)
+  coords_krs1 <- krs1 |> sf::st_coordinates() |> as.numeric() |> round(0)
 
-  expect_equal(coords_krs1, c(6.22, 50.72))
+  expect_equal(coords_krs1, c(303837, 5622651))
 
-  krs2 <- get_point("Städteregion Aachen", level = "KRS", crs = "epsg:25832")
+  krs2 <- get_point("Städteregion Aachen", level = "KRS", crs = "epsg:4326")
 
-  coords_krs2 <- krs2 |> sf::st_coordinates() |> as.numeric() |> round(0)
+  coords_krs2 <- krs2 |> sf::st_coordinates() |> as.numeric() |> round(2)
 
-  expect_equal(coords_krs2, c(303837, 5622651))
+  expect_equal(coords_krs2, c(6.22, 50.72))
 
   # LAN
   lan1 <- get_point("Nordrhein-Westfalen", level = "LAN")
 
-  coords_lan1 <- lan1 |> sf::st_coordinates() |> as.numeric() |> round(2)
+  coords_lan1 <- lan1 |> sf::st_coordinates() |> as.numeric() |> round(0)
 
-  expect_equal(coords_lan1, c(7.56, 51.43))
+  expect_equal(coords_lan1, c(400189, 5698964))
 
-  lan2 <- get_point("Nordrhein-Westfalen", level = "LAN", crs = "epsg:25832")
+  lan2 <- get_point("Nordrhein-Westfalen", level = "LAN", crs = "epsg:4326")
 
-  coords_lan2 <- lan2 |> sf::st_coordinates() |> as.numeric() |> round(0)
+  coords_lan2 <- lan2 |> sf::st_coordinates() |> as.numeric() |> round(2)
 
-  expect_equal(coords_lan2, c(400189, 5698964))
+  expect_equal(coords_lan2, c(7.56, 51.43))
 })
 
 test_that("CRS argument is case-insensitive.", {
 
-  gem1 <- get_point("Aachen", crs = "epsg:25832")
+  gem1 <- get_point("Aachen", crs = "epsg:4326")
 
-  expect_equal(sf::st_crs(gem1)$epsg, 25832)
+  expect_equal(sf::st_crs(gem1)$epsg, 4326)
 
-  gem2 <- get_point("Aachen", crs = "Epsg:25832")
+  gem2 <- get_point("Aachen", crs = "Epsg:4326")
 
-  expect_equal(sf::st_crs(gem2)$epsg, 25832)
+  expect_equal(sf::st_crs(gem2)$epsg, 4326)
 
-  gem3 <- get_point("Aachen", crs = "EPSG:25832")
+  gem3 <- get_point("Aachen", crs = "EPSG:4326")
 
-  expect_equal(sf::st_crs(gem3)$epsg, 25832)
+  expect_equal(sf::st_crs(gem3)$epsg, 4326)
 })
 
 test_that("Expected errors and warnings from valid input.", {

@@ -31,7 +31,7 @@ and load the package via
 
 ``` r
 library("vg250")
-#> 0.5.35
+#> 0.5.37
 ```
 
 ## Getting started
@@ -47,38 +47,36 @@ ext
 #> Geometry set for 1 feature 
 #> Geometry type: POLYGON
 #> Dimension:     XY
-#> Bounding box:  xmin: 5.974861 ymin: 50.64886 xmax: 6.216912 ymax: 50.85735
-#> Geodetic CRS:  WGS 84
-#> POLYGON ((5.974861 50.64886, 6.216912 50.64886,...
+#> Bounding box:  xmin: 286826.6 ymin: 5614563 xmax: 303464.1 ymax: 5638096
+#> Projected CRS: ETRS89 / UTM zone 32N
+#> POLYGON ((286826.6 5614563, 303464.1 5614563, 3...
 
 buff <- get_bbox(name, buffer = 5000)
 buff
 #> Geometry set for 1 feature 
 #> Geometry type: POLYGON
 #> Dimension:     XY
-#> Bounding box:  xmin: 5.901323 ymin: 50.60232 xmax: 6.29045 ymax: 50.9039
-#> Geodetic CRS:  WGS 84
-#> POLYGON ((5.90165 50.64884, 5.901323 50.85733, ...
+#> Bounding box:  xmin: 281647.7 ymin: 5609384 xmax: 308642.4 ymax: 5643274
+#> Projected CRS: ETRS89 / UTM zone 32N
+#> POLYGON ((281647.7 5614563, 281647.7 5638096, 2...
 
 geom <- get_geometry(name)
 geom
 #> Geometry set for 1 feature 
 #> Geometry type: MULTIPOLYGON
 #> Dimension:     XY
-#> Bounding box:  xmin: 5.974861 ymin: 50.64886 xmax: 6.216912 ymax: 50.85735
-#> Geodetic CRS:  WGS 84
-#> MULTIPOLYGON (((6.191826 50.66296, 6.191057 50....
+#> Bounding box:  xmin: 286826.6 ymin: 5614563 xmax: 303464.1 ymax: 5638096
+#> Projected CRS: ETRS89 / UTM zone 32N
+#> MULTIPOLYGON (((301659.6 5615975, 301710.8 5615...
 
 p <- get_point(name)
-#> Warning in st_point_on_surface.sfc(sf::st_union(feat)): st_point_on_surface may
-#> not give correct results for longitude/latitude data
 p
 #> Geometry set for 1 feature 
 #> Geometry type: POINT
 #> Dimension:     XY
-#> Bounding box:  xmin: 6.111498 ymin: 50.75994 xmax: 6.111498 ymax: 50.75994
-#> Geodetic CRS:  WGS 84
-#> POINT (6.111498 50.75994)
+#> Bounding box:  xmin: 296252.8 ymin: 5627084 xmax: 296252.8 ymax: 5627084
+#> Projected CRS: ETRS89 / UTM zone 32N
+#> POINT (296252.8 5627084)
 
 # inspect visually
 library("ggplot2")
@@ -100,35 +98,35 @@ calls, etc.
 ``` r
 # convert to SpatExtent object when working with `{terra}`
 terra::vect(ext) |> terra::ext()
-#> SpatExtent : 5.9748614000000009, 6.2169124999999994, 50.648864699999997, 50.857353499999995 (xmin, xmax, ymin, ymax)
+#> SpatExtent : 286826.58502767968, 303464.1102803658, 5614563.1107529206, 5638095.5928353108 (xmin, xmax, ymin, ymax)
 
 # select vector features by p
 sf::st_filter(vg250, p)
 #> Simple feature collection with 1 feature and 5 fields
 #> Geometry type: MULTIPOLYGON
 #> Dimension:     XY
-#> Bounding box:  xmin: 5.974861 ymin: 50.64886 xmax: 6.216912 ymax: 50.85735
-#> Geodetic CRS:  WGS 84
+#> Bounding box:  xmin: 286826.6 ymin: 5614563 xmax: 303464.1 ymax: 5638096
+#> Projected CRS: ETRS89 / UTM zone 32N
 #> # A tibble: 1 × 6
 #>   GEM    KRS                 LAN             EWZ   KFL                      geom
-#> * <chr>  <chr>               <chr>         <dbl> <dbl>        <MULTIPOLYGON [°]>
-#> 1 Aachen Städteregion Aachen Nordrhein-W… 263703  161. (((6.191826 50.66296, 6.…
+#> * <chr>  <chr>               <chr>         <dbl> <dbl>        <MULTIPOLYGON [m]>
+#> 1 Aachen Städteregion Aachen Nordrhein-W… 263703  161. (((301659.6 5615975, 301…
 
 # join attributes spatially to p
 sf::st_intersection(vg250, p)
 #> Simple feature collection with 1 feature and 5 fields
 #> Geometry type: POINT
 #> Dimension:     XY
-#> Bounding box:  xmin: 6.111498 ymin: 50.75994 xmax: 6.111498 ymax: 50.75994
-#> Geodetic CRS:  WGS 84
+#> Bounding box:  xmin: 296252.8 ymin: 5627084 xmax: 296252.8 ymax: 5627084
+#> Projected CRS: ETRS89 / UTM zone 32N
 #> # A tibble: 1 × 6
-#>   GEM    KRS                 LAN             EWZ   KFL                geom
-#> * <chr>  <chr>               <chr>         <dbl> <dbl>         <POINT [°]>
-#> 1 Aachen Städteregion Aachen Nordrhein-W… 263703  161. (6.111498 50.75994)
+#>   GEM    KRS                 LAN             EWZ   KFL               geom
+#> * <chr>  <chr>               <chr>         <dbl> <dbl>        <POINT [m]>
+#> 1 Aachen Städteregion Aachen Nordrhein-W… 263703  161. (296252.8 5627084)
 
 # construct API queries
-sf::st_bbox(ext) |> as.numeric() |> round(4) |> paste0(collapse = ",") |> paste0("&bbox=", x = _)
-#> [1] "&bbox=5.9749,50.6489,6.2169,50.8574"
+sf::st_bbox(ext) |> as.numeric() |> round(0) |> paste0(collapse = ",") |> paste0("&bbox=", x = _)
+#> [1] "&bbox=286827,5614563,303464,5638096"
 ```
 
 Note: The VG250 dataset itself can be accessed via `vg250`:
@@ -138,21 +136,21 @@ vg250
 #> Simple feature collection with 10949 features and 5 fields
 #> Geometry type: GEOMETRY
 #> Dimension:     XY
-#> Bounding box:  xmin: 5.86625 ymin: 47.27012 xmax: 15.04182 ymax: 55.05878
-#> Geodetic CRS:  WGS 84
+#> Bounding box:  xmin: 280371.1 ymin: 5235856 xmax: 921292.4 ymax: 6101487
+#> Projected CRS: ETRS89 / UTM zone 32N
 #> # A tibble: 10,949 × 6
 #>    GEM                 KRS         LAN      EWZ    KFL                      geom
-#>    <chr>               <chr>       <chr>  <dbl>  <dbl>        <MULTIPOLYGON [°]>
-#>  1 Flensburg           Flensburg   Schl…  95568  56.7  (((9.412137 54.82382, 9.…
-#>  2 Kiel                Kiel        Schl… 251842 119.   (((10.1676 54.43294, 10.…
-#>  3 Lübeck              Lübeck      Schl… 217061 214.   (((10.87526 53.98833, 10…
-#>  4 Neumünster          Neumünster  Schl…  80145  71.7  (((9.991971 54.14988, 9.…
-#>  5 Brunsbüttel         Dithmarsch… Schl…  12640  65.2  (((9.166074 53.94532, 9.…
-#>  6 Heide               Dithmarsch… Schl…  22125  32.0  (((9.121658 54.20769, 9.…
-#>  7 Averlak             Dithmarsch… Schl…    595   9.06 (((9.212443 53.95312, 9.…
-#>  8 Brickeln            Dithmarsch… Schl…    185   6.07 (((9.255627 54.02135, 9.…
-#>  9 Buchholz            Dithmarsch… Schl…    998  14.6  (((9.182763 53.99953, 9.…
-#> 10 Burg (Dithmarschen) Dithmarsch… Schl…   4079  11.2  (((9.277097 54.01499, 9.…
+#>    <chr>               <chr>       <chr>  <dbl>  <dbl>             <POLYGON [m]>
+#>  1 Flensburg           Flensburg   Schl…  95568  56.7  ((526513.8 6075133, 5265…
+#>  2 Kiel                Kiel        Schl… 251842 119.   ((575797.3 6032311, 5758…
+#>  3 Lübeck              Lübeck      Schl… 217061 214.   ((623191.6 5983592, 6232…
+#>  4 Neumünster          Neumünster  Schl…  80145  71.7  ((565015.7 6000638, 5651…
+#>  5 Brunsbüttel         Dithmarsch… Schl…  12640  65.2  ((510789.9 5977425, 5109…
+#>  6 Heide               Dithmarsch… Schl…  22125  32.0  ((507868.4 6006378, 5078…
+#>  7 Averlak             Dithmarsch… Schl…    595   9.06 ((513955.5 5978274, 5140…
+#>  8 Brickeln            Dithmarsch… Schl…    185   6.07 ((516776.4 5985886, 5168…
+#>  9 Buchholz            Dithmarsch… Schl…    998  14.6  ((512914.5 5983594, 5129…
+#> 10 Burg (Dithmarschen) Dithmarsch… Schl…   4079  11.2  ((518403.8 5985018, 5195…
 #> # ℹ 10,939 more rows
 
 # check version attribute

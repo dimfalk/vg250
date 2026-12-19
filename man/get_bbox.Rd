@@ -4,17 +4,16 @@
 \alias{get_bbox}
 \title{Get bounding box representation of the polygon object queried from the dataset}
 \usage{
-get_bbox(x = NULL, level = "GEM", crs = "epsg:4326", buffer = 0)
+get_bbox(x = NULL, level = "GEM", crs = "epsg:25832", buffer = 0)
 }
 \arguments{
 \item{x}{character. Name of administrative area.}
 
 \item{level}{character. Relevant administrative level.}
 
-\item{crs}{character. Spatial Reference System Identifier.}
+\item{crs}{character. Spatial Reference System Identifier (EPSG).}
 
-\item{buffer}{numeric. Margin extension in meters (based on EPSG:3034).
-Without buffering per default.}
+\item{buffer}{numeric. Margin extension in meters (based on EPSG:3034). Without buffering per default.}
 }
 \value{
 Geometry set of class \code{sfc_POLYGON}.
@@ -24,8 +23,8 @@ Geometry set of class \code{sfc_POLYGON}.
 }
 \examples{
 get_bbox("Aachen")
-get_bbox("Aachen", crs = "epsg:25832")
-get_bbox("Aachen", crs = "epsg:25832", buffer = 5000)
+get_bbox("Aachen", buffer = 5000)
+get_bbox("Aachen", crs = "epsg:4326")
 
 get_bbox("Städteregion Aachen", level = "KRS")
 }

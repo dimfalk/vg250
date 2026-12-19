@@ -13,7 +13,7 @@ test_that("Output is a valid single geometry.", {
 
   expect_false(sf::st_is_empty(gem))
 
-  expect_equal(sf::st_crs(gem)$epsg, 4326)
+  expect_equal(sf::st_crs(gem)$epsg, 25832)
 
   # KRS
   krs <- get_geometry("Städteregion Aachen", level = "KRS")
@@ -28,7 +28,7 @@ test_that("Output is a valid single geometry.", {
 
   expect_false(sf::st_is_empty(krs))
 
-  expect_equal(sf::st_crs(krs)$epsg, 4326)
+  expect_equal(sf::st_crs(krs)$epsg, 25832)
 
   # LAN
   lan <- get_geometry("Nordrhein-Westfalen", level = "LAN")
@@ -43,13 +43,13 @@ test_that("Output is a valid single geometry.", {
 
   expect_false(sf::st_is_empty(lan))
 
-  expect_equal(sf::st_crs(lan)$epsg, 4326)
+  expect_equal(sf::st_crs(lan)$epsg, 25832)
 })
 
 test_that("Buffered and reprojected output is still a valid single geometry.", {
 
   # GEM
-  gem <- get_geometry("Aachen", crs = "epsg:25832", buffer = 5000)
+  gem <- get_geometry("Aachen", crs = "epsg:4326", buffer = 5000)
 
   expect_s3_class(gem, "sfc")
 
@@ -61,10 +61,10 @@ test_that("Buffered and reprojected output is still a valid single geometry.", {
 
   expect_false(sf::st_is_empty(gem))
 
-  expect_equal(sf::st_crs(gem)$epsg, 25832)
+  expect_equal(sf::st_crs(gem)$epsg, 4326)
 
   # KRS
-  krs <- get_geometry("Städteregion Aachen", level = "KRS", crs = "epsg:25832", buffer = 5000)
+  krs <- get_geometry("Städteregion Aachen", level = "KRS", crs = "epsg:4326", buffer = 5000)
 
   expect_s3_class(krs, "sfc")
 
@@ -76,10 +76,10 @@ test_that("Buffered and reprojected output is still a valid single geometry.", {
 
   expect_false(sf::st_is_empty(krs))
 
-  expect_equal(sf::st_crs(krs)$epsg, 25832)
+  expect_equal(sf::st_crs(krs)$epsg, 4326)
 
   # LAN
-  lan <- get_geometry("Nordrhein-Westfalen", level = "LAN", crs = "epsg:25832", buffer = 5000)
+  lan <- get_geometry("Nordrhein-Westfalen", level = "LAN", crs = "epsg:4326", buffer = 5000)
 
   expect_s3_class(lan, "sfc")
 
@@ -91,7 +91,7 @@ test_that("Buffered and reprojected output is still a valid single geometry.", {
 
   expect_false(sf::st_is_empty(lan))
 
-  expect_equal(sf::st_crs(lan)$epsg, 25832)
+  expect_equal(sf::st_crs(lan)$epsg, 4326)
 })
 
 test_that("Bounding boxes for diff. crs are plausible.", {
@@ -99,41 +99,41 @@ test_that("Bounding boxes for diff. crs are plausible.", {
   # GEM
   gem1 <- get_geometry("Aachen")
 
-  bbox_gem1 <- gem1 |> sf::st_bbox() |> as.numeric() |> round(2)
+  bbox_gem1 <- gem1 |> sf::st_bbox() |> as.numeric() |> round(0)
 
-  expect_equal(bbox_gem1, c(5.97, 50.65, 6.22, 50.86))
+  expect_equal(bbox_gem1, c(286827, 5614563, 303464, 5638096))
 
-  gem2 <- get_geometry("Aachen", crs = "epsg:25832")
+  gem2 <- get_geometry("Aachen", crs = "epsg:4326")
 
-  bbox_gem2 <- gem2 |> sf::st_bbox() |> as.numeric() |> round(0)
+  bbox_gem2 <- gem2 |> sf::st_bbox() |> as.numeric() |> round(2)
 
-  expect_equal(bbox_gem2, c(286827, 5614563, 303464, 5638096))
+  expect_equal(bbox_gem2, c(5.97, 50.65, 6.22, 50.86))
 
   # KRS
   krs1 <- get_geometry("Städteregion Aachen", level = "KRS")
 
-  bbox_krs1 <- krs1 |> sf::st_bbox() |> as.numeric() |> round(2)
+  bbox_krs1 <- krs1 |> sf::st_bbox() |> as.numeric() |> round(0)
 
-  expect_equal(bbox_krs1, c(5.97, 50.49, 6.42, 50.95))
+  expect_equal(bbox_krs1, c(286827, 5597274, 317434, 5648028))
 
-  krs2 <- get_geometry("Städteregion Aachen", level = "KRS", crs = "epsg:25832")
+  krs2 <- get_geometry("Städteregion Aachen", level = "KRS", crs = "epsg:4326")
 
-  bbox_krs2 <- krs2 |> sf::st_bbox() |> as.numeric() |> round(0)
+  bbox_krs2 <- krs2 |> sf::st_bbox() |> as.numeric() |> round(2)
 
-  expect_equal(bbox_krs2, c(286827, 5597274, 317434, 5648028))
+  expect_equal(bbox_krs2, c(5.97, 50.49, 6.42, 50.95))
 
   # LAN
   lan1 <- get_geometry("Nordrhein-Westfalen", level = "LAN")
 
-  bbox_lan1 <- lan1 |> sf::st_bbox() |> as.numeric() |> round(2)
+  bbox_lan1 <- lan1 |> sf::st_bbox() |> as.numeric() |> round(0)
 
-  expect_equal(bbox_lan1, c(5.87, 50.32, 9.46, 52.53))
+  expect_equal(bbox_lan1, c(280371, 5577716, 531781, 5820206))
 
-  lan2 <- get_geometry("Nordrhein-Westfalen", level = "LAN", crs = "epsg:25832")
+  lan2 <- get_geometry("Nordrhein-Westfalen", level = "LAN", crs = "epsg:4326")
 
-  bbox_lan2 <- lan2 |> sf::st_bbox() |> as.numeric() |> round(0)
+  bbox_lan2 <- lan2 |> sf::st_bbox() |> as.numeric() |> round(2)
 
-  expect_equal(bbox_lan2, c(280371, 5577716, 531781, 5820206))
+  expect_equal(bbox_lan2, c(5.87, 50.32, 9.46, 52.53))
 })
 
 test_that("Hierarchy of administrative levels is consistent.", {
@@ -151,17 +151,17 @@ test_that("Hierarchy of administrative levels is consistent.", {
 
 test_that("CRS argument is case-insensitive.", {
 
-  gem1 <- get_geometry("Aachen", crs = "epsg:25832")
+  gem1 <- get_geometry("Aachen", crs = "epsg:4326")
 
-  expect_equal(sf::st_crs(gem1)$epsg, 25832)
+  expect_equal(sf::st_crs(gem1)$epsg, 4326)
 
-  gem2 <- get_geometry("Aachen", crs = "Epsg:25832")
+  gem2 <- get_geometry("Aachen", crs = "Epsg:4326")
 
-  expect_equal(sf::st_crs(gem2)$epsg, 25832)
+  expect_equal(sf::st_crs(gem2)$epsg, 4326)
 
-  gem3 <- get_geometry("Aachen", crs = "EPSG:25832")
+  gem3 <- get_geometry("Aachen", crs = "EPSG:4326")
 
-  expect_equal(sf::st_crs(gem3)$epsg, 25832)
+  expect_equal(sf::st_crs(gem3)$epsg, 4326)
 })
 
 test_that("Expected errors and warnings from valid input.", {
@@ -191,11 +191,11 @@ test_that("Non-unique GEM names resolve to the municipality with the largest pop
 
   comp1 <- vg250 |> dplyr::filter(GEM == name1) |> dplyr::filter(EWZ == max(EWZ)) |> sf::st_union()
 
-  expect_equal(gem1, sf::st_transform(comp1, "epsg:4326")) # TODO
+  expect_true(all.equal(gem1, comp1, check.attributes = FALSE))
 
-  bbox_gem1 <- gem1 |> sf::st_bbox() |> round(2) |> as.numeric()
+  bbox_gem1 <- gem1 |> sf::st_bbox() |> round(0) |> as.numeric()
 
-  expect_equal(bbox_gem1, c(7.32, 52.18, 7.45, 52.29))
+  expect_equal(bbox_gem1, c(385603, 5782242, 393733, 5794942))
 
   # 2)
   name2 <- "Schönberg"
@@ -204,11 +204,11 @@ test_that("Non-unique GEM names resolve to the municipality with the largest pop
 
   comp2 <- vg250 |> dplyr::filter(GEM == name2) |> dplyr::filter(EWZ == max(EWZ)) |> sf::st_union()
 
-  expect_equal(gem2, sf::st_transform(comp2, "epsg:4326")) # TODO
+  expect_true(all.equal(gem2, comp2, check.attributes = FALSE))
 
-  bbox_gem2 <- gem2 |> sf::st_bbox() |> round(2) |> as.numeric()
+  bbox_gem2 <- gem2 |> sf::st_bbox() |> round(0) |> as.numeric()
 
-  expect_equal(bbox_gem2, c(10.83, 53.81, 11.00, 53.89))
+  expect_equal(bbox_gem2, c(620219, 5964487, 631553, 5973491))
 
   # 3)
   name3 <- "Roth"
@@ -217,11 +217,11 @@ test_that("Non-unique GEM names resolve to the municipality with the largest pop
 
   comp3 <- vg250 |> dplyr::filter(GEM == name3) |> dplyr::filter(EWZ == max(EWZ)) |> sf::st_union()
 
-  expect_equal(gem3, sf::st_transform(comp3, "epsg:4326")) # TODO
+  expect_true(all.equal(gem3, comp3, check.attributes = FALSE))
 
-  bbox_gem3 <- gem3 |> sf::st_bbox() |> round(2) |> as.numeric()
+  bbox_gem3 <- gem3 |> sf::st_bbox() |> round(0) |> as.numeric()
 
-  expect_equal(bbox_gem3, c(11.03, 49.18, 11.22, 49.30))
+  expect_equal(bbox_gem3, c(647871, 5449125, 661103, 5462870))
 })
 
 

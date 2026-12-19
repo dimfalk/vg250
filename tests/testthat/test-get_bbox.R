@@ -13,7 +13,7 @@ test_that("Output is a valid single geometry.", {
 
   expect_false(sf::st_is_empty(gem))
 
-  expect_equal(sf::st_crs(gem)$epsg, 4326)
+  expect_equal(sf::st_crs(gem)$epsg, 25832)
 
   # KRS
   krs <- get_bbox("Städteregion Aachen", level = "KRS")
@@ -28,7 +28,7 @@ test_that("Output is a valid single geometry.", {
 
   expect_false(sf::st_is_empty(krs))
 
-  expect_equal(sf::st_crs(krs)$epsg, 4326)
+  expect_equal(sf::st_crs(krs)$epsg, 25832)
 
   # LAN
   lan <- get_bbox("Nordrhein-Westfalen", level = "LAN")
@@ -43,13 +43,13 @@ test_that("Output is a valid single geometry.", {
 
   expect_false(sf::st_is_empty(lan))
 
-  expect_equal(sf::st_crs(lan)$epsg, 4326)
+  expect_equal(sf::st_crs(lan)$epsg, 25832)
 })
 
 test_that("Buffered and reprojected output is still a valid single geometry.", {
 
   # GEM
-  gem <- get_bbox("Aachen", crs = "epsg:25832", buffer = 5000)
+  gem <- get_bbox("Aachen", crs = "epsg:4326", buffer = 5000)
 
   expect_s3_class(gem, "sfc")
 
@@ -61,10 +61,10 @@ test_that("Buffered and reprojected output is still a valid single geometry.", {
 
   expect_false(sf::st_is_empty(gem))
 
-  expect_equal(sf::st_crs(gem)$epsg, 25832)
+  expect_equal(sf::st_crs(gem)$epsg, 4326)
 
   # KRS
-  krs <- get_bbox("Städteregion Aachen", level = "KRS", crs = "epsg:25832", buffer = 5000)
+  krs <- get_bbox("Städteregion Aachen", level = "KRS", crs = "epsg:4326", buffer = 5000)
 
   expect_s3_class(krs, "sfc")
 
@@ -76,10 +76,10 @@ test_that("Buffered and reprojected output is still a valid single geometry.", {
 
   expect_false(sf::st_is_empty(krs))
 
-  expect_equal(sf::st_crs(krs)$epsg, 25832)
+  expect_equal(sf::st_crs(krs)$epsg, 4326)
 
   # LAN
-  lan <- get_bbox("Nordrhein-Westfalen", level = "LAN", crs = "epsg:25832", buffer = 5000)
+  lan <- get_bbox("Nordrhein-Westfalen", level = "LAN", crs = "epsg:4326", buffer = 5000)
 
   expect_s3_class(lan, "sfc")
 
@@ -91,7 +91,7 @@ test_that("Buffered and reprojected output is still a valid single geometry.", {
 
   expect_false(sf::st_is_empty(lan))
 
-  expect_equal(sf::st_crs(lan)$epsg, 25832)
+  expect_equal(sf::st_crs(lan)$epsg, 4326)
 })
 
 test_that("Bounding boxes for diff. crs are plausible.", {
@@ -99,56 +99,56 @@ test_that("Bounding boxes for diff. crs are plausible.", {
   # GEM
   gem1 <- get_bbox("Aachen")
 
-  bbox_gem1 <- gem1 |> sf::st_bbox() |> as.numeric() |> round(2)
+  bbox_gem1 <- gem1 |> sf::st_bbox() |> as.numeric() |> round(0)
 
-  expect_equal(bbox_gem1, c(5.97, 50.64, 6.22, 50.86))
+  expect_equal(bbox_gem1, c(286827, 5614563, 303464, 5638096))
 
-  gem2 <- get_bbox("Aachen", crs = "epsg:25832")
+  gem2 <- get_bbox("Aachen", crs = "epsg:4326")
 
-  bbox_gem2 <- gem2 |> sf::st_bbox() |> as.numeric() |> round(0)
+  bbox_gem2 <- gem2 |> sf::st_bbox() |> as.numeric() |> round(2)
 
-  expect_equal(bbox_gem2, c(286827, 5614563, 303464, 5638096))
+  expect_equal(bbox_gem2, c(5.97, 50.64, 6.22, 50.86))
 
   # KRS
   krs1 <- get_bbox("Städteregion Aachen", level = "KRS")
 
-  bbox_krs1 <- krs1 |> sf::st_bbox() |> as.numeric() |> round(2)
+  bbox_krs1 <- krs1 |> sf::st_bbox() |> as.numeric() |> round(0)
 
-  expect_equal(bbox_krs1, c(5.97, 50.49, 6.43, 50.95))
+  expect_equal(bbox_krs1, c(286827, 5597274, 317434, 5648028))
 
-  krs2 <- get_bbox("Städteregion Aachen", level = "KRS", crs = "epsg:25832")
+  krs2 <- get_bbox("Städteregion Aachen", level = "KRS", crs = "epsg:4326")
 
-  bbox_krs2 <- krs2 |> sf::st_bbox() |> as.numeric() |> round(0)
+  bbox_krs2 <- krs2 |> sf::st_bbox() |> as.numeric() |> round(2)
 
-  expect_equal(bbox_krs2, c(286827, 5597274, 317434, 5648028))
+  expect_equal(bbox_krs2, c(5.97, 50.49, 6.43, 50.95))
 
   # LAN
   lan1 <- get_bbox("Nordrhein-Westfalen", level = "LAN")
 
-  bbox_lan1 <- lan1 |> sf::st_bbox() |> as.numeric() |> round(2)
+  bbox_lan1 <- lan1 |> sf::st_bbox() |> as.numeric() |> round(0)
 
-  expect_equal(bbox_lan1, c(5.77, 50.31, 9.47, 52.53))
+  expect_equal(bbox_lan1, c(280371, 5577716, 531781, 5820206))
 
-  lan2 <- get_bbox("Nordrhein-Westfalen", level = "LAN", crs = "epsg:25832")
+  lan2 <- get_bbox("Nordrhein-Westfalen", level = "LAN", crs = "epsg:4326")
 
-  bbox_lan2 <- lan2 |> sf::st_bbox() |> as.numeric() |> round(0)
+  bbox_lan2 <- lan2 |> sf::st_bbox() |> as.numeric() |> round(2)
 
-  expect_equal(bbox_lan2, c(280371, 5577716, 531781, 5820206))
+  expect_equal(bbox_lan2, c(5.77, 50.31, 9.47, 52.53))
 })
 
 test_that("CRS argument is case-insensitive.", {
 
-  gem1 <- get_bbox("Aachen", crs = "epsg:25832")
+  gem1 <- get_bbox("Aachen", crs = "epsg:4326")
 
-  expect_equal(sf::st_crs(gem1)$epsg, 25832)
+  expect_equal(sf::st_crs(gem1)$epsg, 4326)
 
-  gem2 <- get_bbox("Aachen", crs = "Epsg:25832")
+  gem2 <- get_bbox("Aachen", crs = "Epsg:4326")
 
-  expect_equal(sf::st_crs(gem2)$epsg, 25832)
+  expect_equal(sf::st_crs(gem2)$epsg, 4326)
 
-  gem3 <- get_bbox("Aachen", crs = "EPSG:25832")
+  gem3 <- get_bbox("Aachen", crs = "EPSG:4326")
 
-  expect_equal(sf::st_crs(gem3)$epsg, 25832)
+  expect_equal(sf::st_crs(gem3)$epsg, 4326)
 })
 
 test_that("Expected errors and warnings from valid input.", {

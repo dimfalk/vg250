@@ -4,14 +4,14 @@
 \alias{get_point}
 \title{Get point representation of the polygon object queried from the dataset}
 \usage{
-get_point(x = NULL, level = "GEM", crs = "epsg:4326")
+get_point(x = NULL, level = "GEM", crs = "epsg:25832")
 }
 \arguments{
 \item{x}{character. Name of administrative area.}
 
 \item{level}{character. Relevant administrative level.}
 
-\item{crs}{character. Spatial Reference System Identifier.}
+\item{crs}{character. Spatial Reference System Identifier (EPSG).}
 }
 \value{
 Geometry set of class \code{sfc_POINT}.
@@ -21,7 +21,7 @@ Geometry set of class \code{sfc_POINT}.
 }
 \examples{
 get_point("Aachen")
-get_point("Aachen", crs = "epsg:25832")
+get_point("Aachen", crs = "epsg:4326")
 
 get_point("Städteregion Aachen", level = "KRS")
 }

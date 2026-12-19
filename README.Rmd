@@ -87,7 +87,7 @@ sf::st_filter(vg250, p)
 sf::st_intersection(vg250, p)
 
 # construct API queries
-sf::st_bbox(ext) |> as.numeric() |> round(4) |> paste0(collapse = ",") |> paste0("&bbox=", x = _)
+sf::st_bbox(ext) |> as.numeric() |> round(0) |> paste0(collapse = ",") |> paste0("&bbox=", x = _)
 ```
 Note: The VG250 dataset itself can be accessed via `vg250`:
 

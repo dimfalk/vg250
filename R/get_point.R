@@ -4,7 +4,7 @@
 #'
 #' @param x character. Name of administrative area.
 #' @param level character. Relevant administrative level.
-#' @param crs character. Spatial Reference System Identifier.
+#' @param crs character. Spatial Reference System Identifier (EPSG).
 #'
 #' @return Geometry set of class `sfc_POINT`.
 #' @export
@@ -13,12 +13,12 @@
 #'
 #' @examples
 #' get_point("Aachen")
-#' get_point("Aachen", crs = "epsg:25832")
+#' get_point("Aachen", crs = "epsg:4326")
 #'
 #' get_point("Städteregion Aachen", level = "KRS")
 get_point <- function(x = NULL,
                       level = "GEM",
-                      crs = "epsg:4326") {
+                      crs = "epsg:25832") {
 
   # check arguments ------------------------------------------------------------
 

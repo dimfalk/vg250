@@ -4,9 +4,8 @@
 #'
 #' @param x character. Name of administrative area.
 #' @param level character. Relevant administrative level.
-#' @param crs character. Spatial Reference System Identifier.
-#' @param buffer numeric. Margin extension in meters (based on EPSG:3034).
-#'     Without buffering per default.
+#' @param crs character. Spatial Reference System Identifier (EPSG).
+#' @param buffer numeric. Margin extension in meters (based on EPSG:3034). Without buffering per default.
 #'
 #' @return Geometry set of class `sfc_POLYGON` or `sfc_MULTIPOLYGON`.
 #' @export
@@ -15,13 +14,13 @@
 #'
 #' @examples
 #' get_geometry("Aachen")
-#' get_geometry("Aachen", crs = "epsg:25832")
-#' get_geometry("Aachen", crs = "epsg:25832", buffer = 5000)
+#' get_geometry("Aachen", buffer = 5000)
+#' get_geometry("Aachen", crs = "epsg:4326")
 #'
 #' get_geometry("Städteregion Aachen", level = "KRS")
 get_geometry <- function(x = NULL,
                          level = "GEM",
-                         crs = "epsg:4326",
+                         crs = "epsg:25832",
                          buffer = 0) {
 
   # check arguments ------------------------------------------------------------
